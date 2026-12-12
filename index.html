@@ -55,12 +55,13 @@ main{padding:12px 16px}
 .card .ln i{font-style:normal;opacity:.7}
 .card.sel{box-shadow:0 0 0 2px var(--accent)}
 .card.drag{z-index:10;box-shadow:0 6px 18px rgba(57,51,45,.25)}
-.grip{position:absolute;right:2px;top:2px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;touch-action:none;opacity:.55}
+.grip{position:absolute;right:0;top:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;touch-action:none;opacity:.6;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .grip svg{width:16px;height:16px}
 body.ro .grip,body.ro .rs,body.ro .add{display:none}
 body.ro [data-tf],body.ro [data-sf],body.ro [data-pf],body.ro [data-qd],body.ro [data-mq]{pointer-events:none}
-.rs{position:absolute;left:0;right:0;bottom:0;height:12px;touch-action:none;cursor:ns-resize}
-.rs:after{content:"";position:absolute;left:50%;bottom:3px;width:28px;height:3px;margin-left:-14px;border-radius:2px;background:currentColor;opacity:.3}
+.rs{position:absolute;left:0;right:40px;bottom:0;height:22px;touch-action:none;cursor:ns-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.card.resizing{outline:2px dashed currentColor;outline-offset:-2px}
+.rs:after{content:"";position:absolute;left:50%;bottom:4px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:currentColor;opacity:.35}
 .tag{display:inline-block;font-size:calc(11px*var(--fs,1));padding:0 6px;border-radius:6px;background:var(--accent-l);color:var(--accent);margin-left:4px;vertical-align:1px;font-family:var(--sans);font-weight:400}
 .warn{font-size:calc(12px*var(--fs,1));color:#fff;background:var(--accent);border-radius:8px;padding:2px 8px;margin:2px 0 4px 52px;display:inline-block}
 .gap{margin:0 0 4px 52px;border:1px dashed var(--line2);border-radius:8px;color:var(--ink3);font-size:calc(12px*var(--fs,1));padding:2px 8px}
@@ -401,38 +402,46 @@ function vLanes(){
   $('#view').innerHTML=h;
 }
 
-/* drag reorder + resize */
+/* drag reorder + resize (no re-render while the finger is down: iOS loses the touch if its element is replaced) */
 let drag=null;
 function startDrag(e,id,mode){
   e.preventDefault(); const slot=e.target.closest('.slot'); const card=slot.querySelector('.card');
   const s=sessOf(id);
-  if(mode==='rs'){drag={mode,id,y0:e.clientY,m0:s.min,snapped:false};}
+  if(mode==='rs'){drag={mode,id,y0:e.clientY+scrollY,m0:s.min,nm:s.min,slot,card,tm:slot.querySelector('.tm')}; card.classList.add('resizing');}
   else{
     const slots=[...document.querySelectorAll('#tl .slot[data-id]')];
-    drag={mode,id,y0:e.clientY,slot,card,slots,rects:slots.map(x=>x.getBoundingClientRect())};
+    drag={mode,id,y0:e.clientY+scrollY,slot,card,slots,rects:slots.map(x=>{const r=x.getBoundingClientRect();return{top:r.top+scrollY,height:r.height}})};
     card.classList.add('drag');
   }
   addEventListener('pointermove',onDrag,{passive:false}); addEventListener('pointerup',endDrag); addEventListener('pointercancel',endDrag);
 }
 function onDrag(e){
-  if(!drag)return; e.preventDefault(); const dy=e.clientY-drag.y0;
+  if(!drag)return; e.preventDefault(); const dy=e.clientY+scrollY-drag.y0;
   if(drag.mode==='rs'){
-    const nm=Math.max(5,drag.m0+Math.round(dy/PX/5)*5); const s=sessOf(drag.id);
-    if(nm!==s.min){ if(!drag.snapped){snap();drag.snapped=true} s.min=nm; render(); }
+    const nm=Math.max(5,drag.m0+Math.round(dy/PX/5)*5);
+    if(nm!==drag.nm){ drag.nm=nm; drag.card.style.height=Math.max(nm*PX,30*FS)+'px';
+      const b=drag.tm.querySelector('b'); drag.tm.innerHTML=(b?b.outerHTML:'')+nm+'′'; }
   } else {
     drag.slot.style.transform=`translateY(${dy}px)`; drag.slot.style.position='relative'; drag.slot.style.zIndex=10;
-    if(e.clientY<70) scrollBy(0,-8); if(e.clientY>innerHeight-90) scrollBy(0,8);
   }
+  if(e.clientY<80) scrollBy(0,-10); else if(e.clientY>innerHeight-90) scrollBy(0,10);
 }
 function endDrag(e){
   removeEventListener('pointermove',onDrag); removeEventListener('pointerup',endDrag); removeEventListener('pointercancel',endDrag);
   if(!drag)return; const d=drag; drag=null;
-  if(d.mode==='rs'){ if(d.snapped){save(); toast('時段長度已改，後面時間已順延')} return }
-  const dy=e.clientY-d.y0; const i0=d.slots.indexOf(d.slot); const r=d.rects[i0]; const mid=r.top+dy+r.height/2;
+  if(d.mode==='rs'){ if(d.nm!==d.m0){ mut(()=>{sessOf(d.id).min=d.nm}); render(); toast(`改成 ${d.nm} 分，後面時間已順延`) } else render(); return }
+  const dy=e.clientY+scrollY-d.y0; const i0=d.slots.indexOf(d.slot); const r=d.rects[i0]; const mid=r.top+dy+r.height/2;
   let to=0; d.rects.forEach((x,i)=>{if(i!==i0&&x.top+x.height/2<mid)to++});
   if(Math.abs(dy)<6||to===i0){render();if(Math.abs(dy)<6)openSess(d.id);return}
-  const ids=d.slots.map(x=>x.dataset.id); ids.splice(i0,1); ids.splice(to,0,d.id);
-  mut(()=>{const day=sessOf(d.id).day; const others=S.sessions.filter(s=>s.day!=day); const mine=ids.map(sessOf).concat(daySessions(day).filter(s=>!ids.includes(s.id))); S.sessions=[...others.filter(s=>s.day<day),...mine,...others.filter(s=>s.day>day)]});
+  const vis=d.slots.map(x=>x.dataset.id).filter(x=>x!==d.id);   // visible order without the dragged one
+  mut(()=>{
+    const me=sessOf(d.id), day=me.day;
+    const full=daySessions(day).filter(s=>s.id!==d.id);
+    let k; if(to>=vis.length){ k=full.indexOf(sessOf(vis[vis.length-1]))+1 } else { k=full.indexOf(sessOf(vis[to])) }
+    full.splice(k,0,me);
+    const others=S.sessions.filter(s=>s.day!=day);
+    S.sessions=[...others.filter(s=>s.day<day),...full,...others.filter(s=>s.day>day)];
+  });
   U.sel=d.id; render(); toast('順序已調整，時間已重算');
 }
 
