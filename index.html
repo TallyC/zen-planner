@@ -199,7 +199,7 @@ const ROLE_SHORT={'拍照報導':'拍照'};
 const KINDS={talk:'開示',sit:'打坐',move:'動禪',break:'喝水洗手',meal:'午齋',checkin:'報到',wrap:'善後',share:'分享',cert:'頒證',video:'影片'};
 const TEAM_COLOR={'法師群':'#8A4F2E','內護':'#3E6B5E','外護':'#A67C52','學長':'#5F6B3C','齋清學生':'#7A7067'};
 const ST3=['待清點','已備妥','已歸位'], MS3=['待確認','已完成','已確認'];
-let FS=1.4, PX=2*FS, RO=false;
+let FS=1.4, PX=2*FS, RO=false; const APP_VER='12/12 晚・拖動修正版';
 const FS_OPTS=[[1,'1'],[1.2,'2'],[1.4,'3'],[1.7,'4'],[2,'5'],[2.4,'6']];
 let HIDE={}; try{HIDE=JSON.parse(localStorage.getItem('zenplanner:hide')||'{}')}catch(e){}
 const HIDE_OPTS=[['body','時間河卡片裡的說明文字'],['dots','時間河卡片裡的角色標籤'],['brk','喝水洗手時段（收成一行）'],['staff','只有工作人員的時段'],['help','圖例與操作說明'],['done','已決定的待確認事項']];
@@ -381,7 +381,7 @@ function vFlow(){
   }
   const last=list[list.length-1];
   if(last) h+=`<div class="slot"><div class="tm"><b>${toS(TM[last.id].en)}</b>結束</div><div></div></div>`;
-  h+=`</div><button class="add" data-act="addSess">＋ 在最後加一個時段</button><p class="note" ${HIDE.help?'hidden':''}>按住右上的點點可拖動順序；拉卡片底邊可改長短，後面時間自動順延。點卡片看全部內容與修改。手機橫放會變成角色泳道。</p>`;
+  h+=`</div><button class="add" data-act="addSess">＋ 在最後加一個時段</button><p class="note" style="text-align:center;opacity:.7">版本 ${APP_VER}</p><p class="note" ${HIDE.help?'hidden':''}>按住右上的點點可拖動順序；拉卡片底邊可改長短，後面時間自動順延。點卡片看全部內容與修改。手機橫放會變成角色泳道。</p>`;
   $('#view').innerHTML=h;
 }
 function vLanes(){
@@ -643,7 +643,7 @@ function openView(){
   const ed=`<h2>修改</h2><div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn${RO?' pri':''}" ${RO?'':'data-act="edit"'} style="flex:1">只看</button><button class="btn${RO?'':' pri'}" ${RO?'data-act="edit"':''} style="flex:1">可以修改</button></div>`;
   sheet(`${ed}<h2>字的大小</h2><div style="display:flex;gap:6px;align-items:flex-end;margin-bottom:6px">${FS_OPTS.map(([v,n])=>big(v,n)).join('')}</div>
    <p class="note" style="margin-top:0">從左到右越來越大，按了馬上換。</p>
-   <h2 style="margin-top:14px">要顯示的內容</h2><div class="menu">${HIDE_OPTS.map(tg).join('')}</div>
+   <h2 style="margin-top:14px">要顯示的內容</h2><div class="menu">${HIDE_OPTS.map(tg).join('')}</div><p class="note" style="text-align:center">版本 ${APP_VER}</p>
    <p class="note">隱藏只是畫面不顯示，資料和時間都不變；點卡片還是看得到全部內容。</p>
    <div class="btns"><button class="btn pri" data-act="close">完成</button></div>`);
 }
@@ -907,7 +907,7 @@ RO=lsGet('zenplanner:edit')==='1'?false:lsGet('zenplanner:edit')==='0'?true:RO_D
 $('#bUndo').innerHTML=ic('undo'); $('#bMenu').innerHTML=ic('menu');
 $('#bUndo').onclick=undo; $('#bView').onclick=openView; $('#bMenu').onclick=openMenu;
 load(); render(); updUndo();
-if('serviceWorker' in navigator && location.protocol==='https:' && window.top===window.self){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator && location.protocol==='https:' && window.top===window.self){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 if(window.Remote) Remote.init();
 </script>
 </body>
