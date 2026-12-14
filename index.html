@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="禪修測試">
+<meta name="apple-mobile-web-app-title" content="悅眾工具">
 <meta name="theme-color" content="#F4F0E8">
-<title>禪修活動規劃（測試頁）</title>
+<title>花蓮分院禪修活動・悅眾工具</title>
 <meta name="claude:search" content="A phone-first planning tool for a two-day meditation retreat. Drag sessions on a vertical timeline to reorder or resize them, see each role's duties in lanes, watch where volunteers are on a schematic floor map, and track supplies, materials, groups and open questions. Exports to Excel and prints role-specific schedules.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -58,6 +58,75 @@ main{padding:12px 16px}
 .grip{position:absolute;right:0;top:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;touch-action:none;opacity:.6;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .grip svg{width:16px;height:16px}
 body.ro .grip,body.ro .rs,body.ro .add{display:none}
+body.ro textarea[readonly]{pointer-events:auto}
+details.grp{border:1px solid var(--line);border-radius:12px;padding:4px 12px 8px;margin:10px 0;background:var(--paper)}
+details.grp>summary{font-family:var(--serif);font-weight:600;font-size:calc(15px*var(--fs,1));padding:8px 0;cursor:pointer;list-style:none}
+details.grp>summary::-webkit-details-marker,details.rl>summary::-webkit-details-marker{display:none}
+details.grp>summary::before,details.rl>summary::before{content:'▸';display:inline-block;width:1.1em;color:var(--ink3)}
+details[open].grp>summary::before,details[open].rl>summary::before{content:'▾'}
+details.rl>summary{font-size:calc(14px*var(--fs,1));font-weight:600;margin:10px 0 4px;cursor:pointer;list-style:none}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-1px;margin-right:4px;flex:none}
+.sidep{flex:none;padding:5px 10px;border-radius:99px;background:var(--wood-l);color:var(--ink);font-size:13px;white-space:nowrap;max-width:7.5em;overflow:hidden;text-overflow:ellipsis}
+.ent{display:block;width:100%;text-align:left;border:1px solid var(--line2);background:#fff;border-radius:14px;padding:14px 16px;margin:10px 0}
+.ent b{display:block;font-family:var(--serif);font-size:calc(19px*var(--fs,1));margin-bottom:3px}
+.ent span{color:var(--ink2);font-size:calc(14px*var(--fs,1))}
+.ent.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+body.home #evName,body.home #evSub,body.home #bSide,body.home #bUndo,body.home #bHome,body.home nav.tabs,body.home #subbar{display:none}
+body.home header.top{border-bottom:0;padding-bottom:0}
+body.home #bBook{margin-right:auto}
+.home{padding:4px 2px 40px}
+.hm-ev{text-align:center;margin:6px 0 26px}
+.hm-ev .mk{width:44px;height:44px;border-radius:50%;background:var(--ink);margin:0 auto;position:relative}
+.hm-ev .mk:after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--bg)}
+.hm-nm{font-family:var(--serif);font-weight:600;font-size:calc(26px*var(--fs,1));line-height:1.3;margin-top:12px;letter-spacing:.1em}
+.hm-sb{color:var(--accent);font-size:calc(15px*var(--fs,1));letter-spacing:.3em;margin-top:2px}
+.hm-act{margin:18px auto 0;padding-top:14px;border-top:1px solid var(--line2);max-width:85%}
+.hm-ev h2{font-family:var(--serif);font-weight:600;font-size:calc(18px*var(--fs,1));line-height:1.4;margin:0 0 2px;letter-spacing:.04em}
+.man details{border-top:1px solid var(--line);padding:4px 0}
+.man summary{font-family:var(--serif);font-weight:600;font-size:calc(18px*var(--fs,1));padding:10px 0;list-style:none;cursor:pointer;display:flex;justify-content:space-between}
+.man summary::-webkit-details-marker{display:none}
+.man summary:after{content:"›";color:var(--ink3)}
+.man details[open] summary:after{content:"⌄"}
+.man p,.man li{font-size:calc(15px*var(--fs,1));line-height:1.75;margin:0 0 8px}
+.man ul{padding-left:1.2em;margin:0 0 8px}
+.man b{color:var(--ink)}
+.hm-ev p{color:var(--ink2);margin:0;font-size:calc(14px*var(--fs,1))}
+.hm-t{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.hm-t .ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--wood-l);color:var(--accent);flex:none}
+.hm-t .ico svg{width:24px;height:24px}
+.hm-t .tx{flex:1;min-width:0}
+.hm-t b{display:block;font-family:var(--serif);font-weight:600;font-size:calc(20px*var(--fs,1));line-height:1.3}
+.hm-t small{display:block;color:var(--ink2);font-size:calc(13px*var(--fs,1))}
+.hm-t .ar{color:var(--ink3);font-size:calc(20px*var(--fs,1));flex:none}
+.hm-t.open{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.hm-sub{margin:-2px 0 14px;padding:0 4px}
+.hm-foot{text-align:center;margin-top:30px;color:var(--ink2);font-size:calc(13px*var(--fs,1))}
+.hm-foot button{color:var(--accent);text-decoration:underline;padding:8px 10px;font-size:calc(15px*var(--fs,1))}
+.rch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.rch button{padding:9px 14px;border-radius:99px;border:1px solid var(--line2);background:#fff;font-size:calc(15px*var(--fs,1))}
+.rch button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tk{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin:6px 0;background:#fff}
+.tk.off{opacity:.55;background:transparent}
+.tk .nm{flex:1;font-size:calc(15px*var(--fs,1))}
+.tk .bx{width:26px;height:26px;border-radius:7px;border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;font-weight:700}
+.tk.on .bx{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tk .mv{padding:4px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--paper)}
+.pgrid{overflow-x:auto}
+.pgrid table{border-collapse:collapse;width:100%;min-width:320px}
+.pgrid th,.pgrid td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;font-size:calc(13px*var(--fs,1));vertical-align:middle}
+.pgrid th{color:var(--ink2);font-weight:500}
+.pgrid select{width:100%;font-size:calc(13px*var(--fs,1));padding:5px 4px;border:1px solid var(--line2);border-radius:8px;background:#fff}
+.pgrid input[type=checkbox]{width:22px;height:22px}
+.dayc{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.mine{display:flex;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.mine .tm{flex:none;width:3.4em;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:calc(14px*var(--fs,1))}
+.mine .b{flex:1;min-width:0}
+.mine .st{font-size:calc(12px*var(--fs,1));color:var(--ink3)}
+.mine .tx{font-size:calc(15px*var(--fs,1));white-space:pre-wrap}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.gcard h3{margin:0 0 6px;font-family:var(--serif);font-size:calc(16px*var(--fs,1))}
+.gcard .mm{display:flex;flex-wrap:wrap;gap:6px}
+.gcard .mm span{padding:3px 9px;border-radius:99px;background:var(--wood-l);font-size:calc(14px*var(--fs,1))}
 body.ro [data-tf],body.ro [data-sf],body.ro [data-pf],body.ro [data-qd],body.ro [data-mq]{pointer-events:none}
 .rs{position:absolute;left:0;right:40px;bottom:0;height:22px;touch-action:none;cursor:ns-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .card.resizing{outline:2px dashed currentColor;outline-offset:-2px}
@@ -174,6 +243,34 @@ nav.tabs .bdg{position:absolute;top:3px;left:55%;background:var(--accent);color:
 .menu .it{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left;font-size:calc(15px*var(--fs,1))}
 .menu a.it{color:inherit;text-decoration:none}
 .menu .it svg{width:20px;height:20px;color:var(--ink2)}
+.big{display:flex;gap:12px;align-items:stretch;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--k-bar,var(--line2));border-radius:14px;padding:12px 14px;margin:0 0 10px;color:inherit}
+.big .tm{flex:none;font-family:var(--serif);font-size:calc(24px*var(--fs,1));line-height:1.1;font-variant-numeric:tabular-nums;min-width:3.2em}
+.big .tm small{display:block;font-family:var(--sans);font-size:calc(12px*var(--fs,1));color:var(--ink3);margin-top:3px}
+.big .b{flex:1;min-width:0}
+.big .t{font-family:var(--serif);font-size:calc(21px*var(--fs,1));font-weight:600;line-height:1.3}
+.big .my{margin-top:4px;font-size:calc(15px*var(--fs,1));color:var(--ink2);white-space:pre-wrap}
+.big.now{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-l)}
+.big.past{opacity:.55}
+.big .nowt{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;padding:0 8px;font-size:calc(12px*var(--fs,1));margin-left:6px;vertical-align:3px;font-family:var(--sans);font-weight:400}
+.tbar{background:#FFF6DD;border:1px solid #E8D39A;border-left:5px solid #C9A23A;border-radius:10px;padding:9px 12px;margin-bottom:6px}
+.tbar .btns{margin-top:6px}
+.lg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.lg.pv{border-left:5px solid #7A5C8A}
+.lg.dn{opacity:.55}
+.lg .h{display:flex;gap:8px;align-items:center;font-size:calc(12px*var(--fs,1));color:var(--ink3)}
+.lg .x{white-space:pre-wrap;font-size:calc(16px*var(--fs,1));margin-top:2px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-size:calc(34px*var(--fs,1));line-height:1.1}
+.stat span{color:var(--ink2);font-size:calc(14px*var(--fs,1))}
+.mt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;width:100%;text-align:left;display:block;color:inherit}
+.mt .k{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--wood-l);font-size:calc(12px*var(--fs,1));margin-right:6px;vertical-align:2px}
+.mt .t{font-family:var(--serif);font-size:calc(17px*var(--fs,1));font-weight:600}
+.mt .d{color:var(--ink2);font-size:calc(13px*var(--fs,1));margin-top:3px}
+.mi{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px;background:#fff}
+.mi.ok{background:#F3F7F4;border-color:#C9DCD1}
+.mi .ap{font-size:calc(13px*var(--fs,1));color:var(--jade);margin-top:4px}
+.wait{font-size:calc(12px*var(--fs,1));color:#9A6A1E;margin:4px 0}
 #print{display:none}
 @media print{
   body{background:#fff}
@@ -194,8 +291,9 @@ nav.tabs .bdg{position:absolute;top:3px;left:55%;background:var(--accent);color:
 <div class="app" id="app">
   <header class="top">
     <div class="trow">
-      <div class="logo" aria-hidden="true"></div>
+      <button class="ib" id="bHome" aria-label="回首頁"></button><button class="ib" id="bBook" aria-label="使用手冊"></button>
       <div class="ev"><h1 id="evName"></h1><small id="evSub"></small></div>
+      <button class="sidep" id="bSide" aria-label="入口與頁籤"></button>
       <button class="ib" id="bView" aria-label="字的大小與顯示" style="font-family:var(--serif);font-size:19px;font-weight:600">字</button>
       <button class="ib" id="bUndo" aria-label="復原上一步"></button>
       <button class="ib" id="bMenu" aria-label="選單"></button>
@@ -217,17 +315,20 @@ if(!CFG) return null;
 const V='10.12.2', BASE='https://www.gstatic.com/firebasejs/'+V+'/';
 const R={on:false,ok:false,user:null,editor:false,has:null,state:'off',err:'',at:null,hold:false};
 let F,AU,db,auth,evId=null,unsub=[],unsubP=[],timer=null,authReady=false;
-let last={flow:null,roster:null,chk:{},nt:{}};
+let last={flow:null,roster:null,chk:{},nt:{},logs:null,plogs:null,stats:null};
 const docId=()=>NS+'-'+EL.cur;
 const pendKey=()=>NS+':pend:'+EL.cur;
 const two=n=>String(n).padStart(2,'0');
 const hm=d=>d?two(d.getHours())+':'+two(d.getMinutes()):'';
-function flowOf(s){const o=Object.assign({},s);delete o.roster;delete o.notices;delete o.dirty;return JSON.stringify(o)}
+function flowOf(s){const o=Object.assign({},s);delete o.roster;delete o.notices;delete o.dirty;delete o.logs;return JSON.stringify(o)}
+const pubLogs=s=>JSON.stringify((s.logs||[]).filter(x=>!x.priv));
+const privLogs=s=>JSON.stringify((s.logs||[]).filter(x=>x.priv));
+function statsOf(s){const L=s.roster||[];if(!L.length)return last.stats||'';return JSON.stringify({reg:L.length,in:L.filter(p=>p.in).length})}
 function rosterOf(s){return JSON.stringify((s.roster||[]).map(p=>{const q=Object.assign({},p);delete q.in;return q}))}
 function busy(){return typeof drag!=='undefined'&&drag}
 function store(){lsSet(EKEY(EL.cur),JSON.stringify(S))}
 function redraw(){if(busy()){R.redraw=true;return} hist=[];updUndo();render()}
-function upd(){try{renderHead()}catch(e){}}
+function upd(){try{renderHead();if(!U.side)vEntrance()}catch(e){}}
 function fail(e){R.state='err';R.err=(e&&e.code==='permission-denied')?'沒有權限':((e&&e.message)||String(e));upd()}
 
 R.label=function(){
@@ -264,13 +365,15 @@ R.init=async function(){
 
 function stop(a){a.forEach(f=>{try{f()}catch(e){}});a.length=0}
 function listen(){
-  stop(unsub);evId=docId();last={flow:null,roster:null,chk:{},nt:{}};R.has=null;
+  stop(unsub);evId=docId();last={flow:null,roster:null,chk:{},nt:{},logs:null,plogs:null,stats:null};R.has=null;R.stats=null;
   unsub.push(F.onSnapshot(F.doc(db,'events',evId),{includeMetadataChanges:true},snap=>{
     R.ok=true;
     if(!snap.exists()){R.has=false;R.state='ok';R.at=new Date();upd();return}
     R.has=true;const d=snap.data();
     R.state=snap.metadata.hasPendingWrites?'sending':'ok';if(!snap.metadata.hasPendingWrites)R.at=new Date();
     if(d.flow!==last.flow){last.flow=d.flow;if(!R.hold&&!timer)applyFlow(d.flow)}
+    if((d.stats||'')!==last.stats){last.stats=d.stats||'';try{R.stats=d.stats?JSON.parse(d.stats):null}catch(e){R.stats=null}if(U.side==='單位')redraw()}
+    if(d.logs!==undefined&&d.logs!==last.logs){last.logs=d.logs;if(!R.hold&&!timer&&d.logs!==pubLogs(S)){S.logs=JSON.parse(d.logs||'[]').concat((S.logs||[]).filter(x=>x.priv));store();redraw()}}
     upd();
   },fail));
   unsub.push(F.onSnapshot(F.collection(db,'events',evId,'notices'),qs=>{
@@ -290,6 +393,10 @@ function listenPrivate(){
       const old={};(S.roster||[]).forEach(p=>old[p.id]=p.in);
       S.roster=JSON.parse(d.list).map(p=>Object.assign(p,{in:last.chk[p.id]!==undefined?last.chk[p.id]:(old[p.id]||null)}));store();redraw()}}
   },fail));
+  unsubP.push(F.onSnapshot(F.doc(db,'events',evId,'roster','logs'),snap=>{
+    if(!snap.exists())return;const d=snap.data();
+    if(d.list!==last.plogs){last.plogs=d.list;if(!R.hold&&!timer&&d.list!==privLogs(S)){S.logs=(S.logs||[]).filter(x=>!x.priv).concat(JSON.parse(d.list||'[]'));store();redraw()}}
+  },fail));
   unsubP.push(F.onSnapshot(F.collection(db,'events',evId,'checkin'),qs=>{
     qs.forEach(x=>{last.chk[x.id]=x.data().in||null});if(R.hold)return;
     let ch=false;(S.roster||[]).forEach(p=>{const v=last.chk[p.id];if(v!==undefined&&(p.in||null)!==v){p.in=v;ch=true}});
@@ -298,7 +405,7 @@ function listenPrivate(){
 }
 function applyFlow(fl){
   if(fl===flowOf(S))return;
-  const o=JSON.parse(fl);o.roster=S.roster;o.notices=S.notices;o.dirty=S.dirty;S=o;store();redraw();
+  const o=JSON.parse(fl);if(!o.def&&S.def)o.def=S.def;o.roster=S.roster;o.logs=S.logs;o.notices=S.notices;o.dirty=S.dirty;S=o;store();redraw();
 }
 function reapply(){if(last.flow)applyFlow(last.flow)}
 
@@ -307,7 +414,10 @@ async function pushNow(all){
   clearTimeout(timer);timer=null;
   const by=R.user.email,w=[];
   const fl=flowOf(S);
-  if(all||fl!==last.flow){last.flow=fl;w.push(F.setDoc(F.doc(db,'events',evId),{flow:fl,name:S.event.name,at:Date.now(),by}))}
+  const pl=pubLogs(S),st=statsOf(S);
+  if(all||fl!==last.flow||pl!==last.logs||st!==last.stats){last.flow=fl;last.logs=pl;last.stats=st;w.push(F.setDoc(F.doc(db,'events',evId),{flow:fl,logs:pl,stats:st,name:S.event.name,at:Date.now(),by}))}
+  const vl=privLogs(S);
+  if((all&&vl!=='[]')||(last.plogs!==null?vl!==last.plogs:vl!=='[]')){last.plogs=vl;w.push(F.setDoc(F.doc(db,'events',evId,'roster','logs'),{list:vl,at:Date.now(),by}))}
   const rl=rosterOf(S);
   if(all||rl!==last.roster){last.roster=rl;w.push(F.setDoc(F.doc(db,'events',evId,'roster','list'),{list:rl,at:Date.now(),by}))}
   (S.roster||[]).forEach(p=>{const v=p.in||null,o=last.chk[p.id];
@@ -356,9 +466,10 @@ async function loadEditors(){
 R.act=async function(a,b,m){
   switch(a){
     case 'rmLogin':
-      try{await AU.signInWithPopup(auth,new AU.GoogleAuthProvider());toast('已登入');}
+      {let ok=false;
+      try{await AU.signInWithPopup(auth,new AU.GoogleAuthProvider());ok=true;toast('已登入');}
       catch(e){toast(e.code==='auth/popup-blocked'?'登入視窗被擋住了，請再按一次':e.code==='auth/popup-closed-by-user'?'登入沒有完成':'登入失敗：'+(e.code||e.message))}
-      if(m)m.remove();setTimeout(R.openPanel,300);break;
+      if(m)m.remove();if(ok)goHome();else if(m)setTimeout(R.openPanel,300);break}
     case 'rmOut': await AU.signOut(auth);toast('已登出');if(m)m.remove();R.openPanel();break;
     case 'rmOff': lsSet(NS+':sync','0');stop(unsub);stop(unsubP);R.on=false;R.state='off';upd();if(m)m.remove();toast('已關閉同步，資料只存在這支手機');break;
     case 'rmOn': lsSet(NS+':sync','1');if(m)m.remove();if(db){R.on=true;listen();listenPrivate();upd()}else await R.init();toast('已打開同步');break;
@@ -379,12 +490,15 @@ return R;
 
 const NS='zentest';
 const KEY=NS+':v1';
-const ROLES=['法師','學長','總內護','副總內護','音控','拍照報導','外護'];
+const DEF_ROLES=['法師','總內護','副總內護','音控','拍照報導','外護'];
+const ROLE_PAL=['#8A4F2E','#3E6B5E','#5E8A7A','#4F5D7A','#7A5C8A','#A67C52','#5F6B3C','#9A5B5B','#4E7A8A','#7A7067'];
+let ROLES=DEF_ROLES.slice();
 const ROLE_SHORT={'拍照報導':'拍照'};
 const KINDS={talk:'開示',sit:'打坐',move:'動禪',break:'喝水洗手',meal:'午齋',checkin:'報到',wrap:'善後',share:'分享',cert:'頒證',video:'影片'};
-const TEAM_COLOR={'法師群':'#8A4F2E','內護':'#3E6B5E','外護':'#A67C52','學長':'#5F6B3C','齋清學生':'#7A7067'};
+const TEAM_COLOR={'法師群':'#8A4F2E','內護':'#3E6B5E','外護':'#A67C52','齋清學生':'#7A7067'};
 const ST3=['待清點','已備妥','已歸位'], MS3=['待確認','已完成','已確認'];
-let FS=1.4, PX=2*FS, RO=false; const APP_VER='測試頁 12/13・共用資料';
+const TOOL_NAME='花蓮分院禪修活動', TOOL_SUB='悅眾工具';
+let FS=1.4, PX=2*FS, RO=false; const APP_VER='測試頁 12/14・首頁、使用手冊';
 const FS_OPTS=[[1,'1'],[1.2,'2'],[1.4,'3'],[1.7,'4'],[2,'5'],[2.4,'6']];
 let HIDE={}; try{HIDE=JSON.parse(localStorage.getItem(NS+':hide')||'{}')}catch(e){}
 const HIDE_OPTS=[['body','時間河卡片裡的說明文字'],['dots','時間河卡片裡的角色標籤'],['brk','喝水洗手時段（收成一行）'],['staff','只有工作人員的時段'],['help','圖例與操作說明'],['done','已決定的待確認事項']];
@@ -405,7 +519,7 @@ const I={
  dl:'<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',ul:'<path d="M12 20V8M7 13l5-5 5 5M5 4h14"/>',
  print:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
- reset:'<path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/>',cloud:'<path d="M7 18a5 5 0 01-.5-10A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/>'
+ reset:'<path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/>',note:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/>',meet:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',book:'<path d="M4 4.5A1.5 1.5 0 015.5 3H20v15H5.5A1.5 1.5 0 004 19.5z"/><path d="M4 19.5A1.5 1.5 0 005.5 21H20v-3"/><path d="M8 7h8M8 10h6"/>',cloud:'<path d="M7 18a5 5 0 01-.5-10A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/>'
 };
 const ic=(n,sw)=>`<svg viewBox="0 0 24 24" fill="${n==='grip'||n==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${sw||1.7}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
 const $=s=>document.querySelector(s);
@@ -447,9 +561,22 @@ function snap(){hist.push(JSON.stringify(S)); if(hist.length>40)hist.shift(); up
 function undo(){if(!hist.length)return; S=JSON.parse(hist.pop()); save(); render(); updUndo(); toast('已復原上一步')}
 function updUndo(){const b=$('#bUndo'); b.style.opacity=hist.length?1:.35}
 const RO_MSG='目前是只看模式；要修改請按右上「字」，打開「可以修改」';
-function mut(fn,noRender){if(RO){toast(RO_MSG);render();return} if(window.Remote&&Remote.blocks()){toast(Remote.blockMsg);render();return} snap(); fn(); save(); if(!noRender) render()}
-function ask(msg,yes){return new Promise(res=>{const m=document.createElement('div');m.className='mask';m.style.zIndex=70;m.style.alignItems='center';
-  m.innerHTML=`<div class="sheet" style="border-radius:16px;max-width:340px;margin:0 16px;padding:18px"><div style="font-size:calc(16px*var(--fs,1));margin-bottom:14px">${esc(msg)}</div><div class="btns" style="justify-content:flex-end"><button class="btn" id="aN">取消</button><button class="btn dan" id="aY">${esc(yes||'刪除')}</button></div></div>`;
+const SUP_MSG='活動支援只能看，不能改；要修改請從「活動籌辦」進入';
+const SUP=()=>U.side==='支援'||U.side==='單位';
+const canEdit=()=>!SUP()&&!RO&&!(window.Remote&&Remote.blocks());
+const lockMsg=()=>SUP()?SUP_MSG:RO?RO_MSG:(window.Remote&&Remote.blockMsg)||RO_MSG;
+function applyRO(){document.body.classList.toggle('ro',RO||SUP())}
+function mut(fn,noRender){if(SUP()){toast(SUP_MSG);render();return} if(RO){toast(RO_MSG);render();return} if(window.Remote&&Remote.blocks()){toast(Remote.blockMsg);render();return} snap(); fn(); save(); if(!noRender) render()}
+const roleLogin=r=>!!((S.def&&S.def.roles.find(x=>x.name===r))||{}).login;
+const canPost=()=>U.side==='支援'?(roleLogin(U.myRole)&&!(window.Remote&&Remote.blocks())):U.side==='單位'?false:canEdit();
+const POST_MSG='只有要登入的角色（例如總內護）能發佈告、記狀況、微調時間';
+function mut2(fn,noRender){if(!canPost()){toast(window.Remote&&Remote.blocks()?Remote.blockMsg:U.side==='籌辦'?lockMsg():POST_MSG);render();return} snap(); fn(); save(); if(!noRender) render()}
+const seePriv=()=>U.side==='籌辦'||(U.side==='支援'&&['法師','總內護'].includes(U.myRole));
+const pad2=n=>String(n).padStart(2,'0');
+function todayStr(){const d=new Date(window.__NOW||Date.now());return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+function nowMin(){const d=new Date(window.__NOW||Date.now());return d.getHours()*60+d.getMinutes()}
+function ask(msg,yes,no,cls){return new Promise(res=>{const m=document.createElement('div');m.className='mask';m.style.zIndex=70;m.style.alignItems='center';
+  m.innerHTML=`<div class="sheet" style="border-radius:16px;max-width:340px;margin:0 16px;padding:18px"><div style="font-size:calc(16px*var(--fs,1));margin-bottom:14px">${esc(msg)}</div><div class="btns" style="justify-content:flex-end"><button class="btn" id="aN">${esc(no||'取消')}</button><button class="btn ${cls||'dan'}" id="aY">${esc(yes||'刪除')}</button></div></div>`;
   const done=v=>{m.remove();res(v)}; m.querySelector('#aN').onclick=()=>done(false); m.querySelector('#aY').onclick=()=>done(true); m.onclick=e=>{if(e.target===m)done(false)};
   document.body.appendChild(m)})}
 let tt; function toast(m){let e=$('.toast'); if(!e){e=document.createElement('div');e.className='toast';document.body.appendChild(e)} e.textContent=m; e.style.display='block'; clearTimeout(tt); tt=setTimeout(()=>e.style.display='none',2200)}
@@ -465,20 +592,53 @@ function times(d){
   }
   return out;
 }
-let TM={}; function recalc(){TM={};for(const d of Object.keys(S.event.days)) for(const [k,v] of times(d)) TM[k]=v}
+let TM={}; function recalc(){ensureDef();TM={};for(const d of Object.keys(S.event.days)) for(const [k,v] of times(d)) TM[k]=v}
 const sessOf=id=>S.sessions.find(s=>s.id==id);
 function taskTime(t){const x=TM[t.s]; if(!x)return null; return t.off!=null? x.st+t.off : null}
-function rolesOf(p){
+function legacyRole(p){
   const d=p.duty||'';
-  if(p.team==='法師群') return d.includes('總護')?['法師']:[];
-  if(p.team==='外護') return ['外護'];
-  if(p.team==='學長') return ['學長'];
-  if(d.includes('總內護')&&!d.includes('副')) return ['總內護'];
-  if(d.includes('副總內護')) return ['副總內護'];
-  if(d.includes('音控')) return ['音控'];
-  if(d.includes('拍照')||d.includes('報導')) return ['拍照報導'];
-  return [];
+  if(p.team==='法師群') return d.includes('總護')?'法師':'';
+  if(p.team==='外護') return '外護';
+  if(d.includes('總內護')&&!d.includes('副')) return '總內護';
+  if(d.includes('副總內護')) return '副總內護';
+  if(d.includes('音控')) return '音控';
+  if(d.includes('拍照')||d.includes('報導')) return '拍照報導';
+  return '';
 }
+function rolesOf(p){return p.role?[p.role]:[]}
+const PERM_OPTS=[['none','看不到'],['count','只看人數'],['own','只看自己這組'],['all','看全部']];
+const dayShort=d=>'一二三四五六七八九十'[d-1]||String(d);
+const dayName=d=>'第'+dayShort(d)+'天';
+const dayKeys=()=>Object.keys(S.event.days).sort((a,b)=>a-b);
+function ensureDef(){
+  if(!S.def){
+    const used=[...new Set(S.tasks.map(t=>t.role).filter(Boolean))];
+    const names=DEF_ROLES.concat(used.filter(r=>!DEF_ROLES.includes(r)&&r!=='學長'));
+    const P=(o,d)=>Object.fromEntries(names.map(n=>[n,o[n]??d]));
+    S.def={organizer:'',roles:names.map((n,i)=>({name:n,color:ROLE_PAL[i%ROLE_PAL.length],login:['法師','總內護'].includes(n)})),
+      perm:{groups:P({'法師':'all','總內護':'all','副總內護':'own','外護':'count'},'none'),
+            roster:P({'法師':'all','總內護':'all','副總內護':'own','外護':'all'},'none'),
+            checkin:P({'總內護':true,'外護':true},false)}};
+  }
+  const D=S.def; D.perm=D.perm||{}; ['groups','roster','checkin'].forEach(k=>D.perm[k]=D.perm[k]||{});
+  for(const t of S.tasks){
+    if(t.role==='學長') t.role='副總內護';
+    if(t.role&&!D.roles.some(r=>r.name===t.role)) D.roles.push({name:t.role,color:ROLE_PAL[D.roles.length%ROLE_PAL.length],login:false});
+  }
+  const ks=dayKeys();
+  for(const p of S.people){
+    if(!p.avail){p.avail={};ks.forEach(k=>p.avail[k]=p['day'+k]!=='—');delete p.day1;delete p.day2}
+    if(p.role===undefined) p.role=legacyRole(p);
+  }
+  if(!D.units) D.units=[{id:'U1',name:'香積（餐食）',note:''},{id:'U2',name:'交通接送',note:''},{id:'U3',name:'場地佈置',note:''}];
+  if(!S.logs) S.logs=[];
+  if(!S.meetings){S.meetings=[]; if((S.issues||[]).length) S.meetings.push({id:'MT1',kind:'會前會',date:'',title:'第一次會前會（議題來自原檔的待確認）',attend:'',notes:'',
+    items:S.issues.map(x=>({id:x.id,topic:x.topic||'',text:(x.text||'')+(x.where?`（出處：${x.where}）`:''),decision:x.decision||'',status:x.status==='已決定'?'已決定':'待討論',applied:''}))})}
+  ROLES=D.roles.map(r=>r.name);
+}
+const eventDay=()=>dayKeys().find(k=>S.event.days[k].date===todayStr());
+const roleColor=n=>((S.def&&S.def.roles.find(r=>r.name===n))||{}).color||'#7A7067';
+const permOf=(k,r)=>((S.def&&S.def.perm[k])||{})[r];
 const realPeople=()=>S.people.filter(p=>p.name&&!p.name.startsWith('（'));
 function involves(t,p){
   if(t.people) return t.people.split(/[、,，\s]+/).includes(p.name);
@@ -512,20 +672,29 @@ function placeOf(text,name){
 }
 
 /* ---------- UI state ---------- */
-const U={chkF:'未到',chkQ:'',tab:'flow',day:'1',role:'全部',lanes:false,sel:null,mapT:null,sub:{people:'人員',mat:'物資'},play:null};
-const TABS=[['flow','流程','flow'],['map','地圖','map'],['people','人員','users'],['mat','物資','box'],['chk','報到','check'],['iss','待確認','help']];
+const U={side:null,myRole:'',myGroup:'',chkF:'未到',chkQ:'',tab:'flow',day:'1',role:'全部',lanes:false,sel:null,mapT:null,sub:{people:'人員',mat:'物資'},play:null};
+const TAB_DEF={def:['活動定義','定義','gear'],flow:['流程規劃','流程','flow'],people:['人員與分工','人員','users'],mat:['素材（物資、文宣）','素材','box'],iss:['待確認','待確認','help'],meet:['會議記錄','會議','meet'],log:['狀況紀錄','狀況','note'],unit:['單位人數','人數','home'],map:['地圖場佈','地圖','map'],chk:['報到','報到','check'],today:['今天流程','今天','flow'],mine:['我的工作','我的','pin'],grp:['分組名單','分組','users']};
+const SIDES={'籌辦':{all:['def','flow','people','mat','meet','map','chk','log'],dflt:['def','flow','people','mat','meet'],note:'規劃流程、人員、素材；只有這邊能改流程'},'支援':{all:['today','mine','chk','log','grp','map'],dflt:['today','mine','chk','log','grp'],note:'當天執行用，大多不用登入；只能看，不能改流程'},'單位':{all:['unit','today','map'],dflt:['unit','today'],note:'香積、交通、場佈等單位：看人數和佈告，不用登入'}};
+function tabAllowed(k){ if(U.side!=='支援')return true; const r=U.myRole;
+  if(k==='log') return true;
+  if(k==='chk') return permOf('roster',r)!=='none'||!!permOf('checkin',r);
+  if(k==='grp') return permOf('groups',r)!=='none'; return true }
+function tabOrder(){ let L=null; try{L=JSON.parse(lsGet(NS+':tabs:'+U.side))}catch(e){} const A=SIDES[U.side].all; if(!Array.isArray(L))L=SIDES[U.side].dflt; return L.map(k=>k==='iss'?'meet':k).filter((k,i,a)=>A.includes(k)&&a.indexOf(k)===i) }
+function myTabs(){ return tabOrder().filter(tabAllowed) }
 function renderTabs(){
-  const open=S.issues.filter(x=>x.status!=='已決定').length;
-  $('#tabs').innerHTML=TABS.map(([k,n,i])=>`<button data-tab="${k}" class="${U.tab===k?'on':''}">${ic(i)}<span>${n}</span>${k==='iss'&&open?`<span class="bdg">${open}</span>`:''}</button>`).join('');
+  const T=myTabs(); if(!T.includes(U.tab)) U.tab=T[0]||SIDES[U.side].dflt[0];
+  const open=openItems();
+  $('#tabs').innerHTML=T.map(k=>{const [,n,i]=TAB_DEF[k];return `<button data-tab="${k}" class="${U.tab===k?'on':''}">${ic(i)}<span>${n}</span>${k==='meet'&&open?`<span class="bdg">${open}</span>`:''}</button>`}).join('');
 }
 function renderHead(){
   $('#evName').textContent=S.event.name;
   const ds=Object.values(S.event.days).map(d=>d.date?d.date.slice(5).replace('-','/'):'').join('、');
   $('#evSub').innerHTML=(U.newer?`<button data-act="takeNew" style="display:block;margin:2px 0;padding:3px 8px;border-radius:8px;background:var(--accent-l);color:var(--accent);font-size:calc(12px*var(--fs,1))">有更新的流程，按這裡換成新版</button>`:'')+(U.savedAt?`<span style="color:#3E6B5E">✓ 已存在這支手機 ${String(U.savedAt.getHours()).padStart(2,'0')}:${String(U.savedAt.getMinutes()).padStart(2,'0')}</span>　`:'')+`${window.Remote&&Remote.on?Remote.label():''}${esc(S.event.place||'')} ${esc(ds)}`;
   let h='';
-  if(U.tab==='flow'||U.tab==='map'){
-    h+=`<div class="sub"><div class="seg">${Object.keys(S.event.days).map(d=>`<button data-day="${d}" class="${U.day==d?'on':''}">第${'一二三四五六七'[d-1]||d}天</button>`).join('')}</div><div style="flex:1"></div>`;
-    if(U.tab==='flow') h+=`<button class="ib" data-act="lanes" aria-label="角色泳道" style="${U.lanes||isLand()?'background:var(--ink);color:var(--paper)':''}">${ic('lanes')}</button>`;
+  $('#bSide').textContent=U.side?(U.side==='支援'?(U.myRole||'支援')+' ▾':U.side==='單位'?((((S.def.units||[]).find(u=>u.id===U.myUnit)||{}).name||'單位').replace(/（.*）/,''))+' ▾':'籌辦 ▾'):'入口';
+  if(['flow','map','today','mine'].includes(U.tab)&&U.side){
+    h+=`<div class="sub"><div class="seg">${Object.keys(S.event.days).map(d=>`<button data-day="${d}" class="${U.day==d?'on':''}">${dayName(d)}</button>`).join('')}</div><div style="flex:1"></div>`;
+    if(U.tab==='flow'||U.tab==='today') h+=`<button class="ib" data-act="lanes" aria-label="角色泳道" style="${U.lanes||isLand()?'background:var(--ink);color:var(--paper)':''}">${ic('lanes')}</button>`;
     h+=`</div>`;
     if(U.tab==='flow'&&!(U.lanes||isLand())) h+=`<div class="chips">${['全部',...ROLES,'張貼'].map(r=>`<button class="chip ${U.role===r?'on':''}" data-role="${r}">${ROLE_SHORT[r]||r}</button>`).join('')}</div>`;
   } else if(U.tab==='people'||U.tab==='mat'){
@@ -535,7 +704,10 @@ function renderHead(){
   $('#subbar').innerHTML=h;
 }
 const isLand=()=>matchMedia('(orientation:landscape)').matches && innerWidth>innerHeight && innerHeight<520;
-function render(){recalc();renderHead();renderTabs();({flow:vFlow,map:vMap,people:vPeople,mat:vMat,chk:vChk,iss:vIss})[U.tab](); noticeBar();}
+function render(){recalc();applyRO();document.body.classList.toggle('home',!U.side);
+  if(!U.side){renderHead();$('#subbar').innerHTML='';$('#tabs').innerHTML='';const nb=document.getElementById('nb');if(nb)nb.innerHTML='';vEntrance();return}
+  if(!S.event.days[U.day]) U.day=dayKeys()[0]||'1';
+  renderTabs();renderHead();({def:vDef,flow:vFlow,today:vToday,mine:vMine,grp:vGrp,map:vMap,people:vPeople,mat:vMat,chk:vChk,iss:vIss,meet:vMeet,log:vLog,unit:vUnit})[U.tab](); noticeBar();}
 
 /* ---------- flow (時間河) ---------- */
 function roleLines(s,role){
@@ -643,7 +815,7 @@ function flowText(){
   recalc(); const L=[`【${S.event.name}】目前流程（${APP_VER}）`];
   for(const d of Object.keys(S.event.days)){
     const ds=daySessions(d); if(!ds.length) continue;
-    L.push('',`第${'一二三四五六七'[d-1]||d}天 ${(S.event.days[d].date||'').slice(5).replace('-','/')}`);
+    L.push('',`${dayName(d)} ${(S.event.days[d].date||'').slice(5).replace('-','/')}`);
     for(const s of ds){const t=TM[s.id]; L.push(`${toS(t.st)}–${toS(t.en)}　${s.title}（${s.min}分${s.pin?'，鎖定':''}${s.aud!=='全體'?'，工作人員':''}）`)}
   }
   return L.join('\n');
@@ -663,8 +835,22 @@ function liveNotices(){return (S.notices||[]).filter(n=>!n.off).sort((a,b)=>b.at
 function noticeBar(){
   let el=document.getElementById('nb'); if(!el){el=document.createElement('div');el.id='nb';$('#view').before(el)}
   const L=liveNotices();
-  el.innerHTML=L.slice(0,3).map(n=>`<div class="nt" data-act="notices">${ic('bell')}<div class="tx">${esc(n.text)}<small>${fmtT(n.at)}${n.by?'・'+esc(n.by):''}</small></div></div>`).join('')+(L.length>3?`<button class="note" data-act="notices" style="margin:0 0 6px">還有 ${L.length-3} 則佈告</button>`:'');
+  el.innerHTML=timeBar()+L.slice(0,3).map(n=>`<div class="nt" data-act="notices">${ic('bell')}<div class="tx">${esc(n.text)}<small>${fmtT(n.at)}${n.by?'・'+esc(n.by):''}</small></div></div>`).join('')+(L.length>3?`<button class="note" data-act="notices" style="margin:0 0 6px">還有 ${L.length-3} 則佈告</button>`:'');
 }
+function baseline(){const k=eventDay(),t={};if(k)for(const s of daySessions(k))t[s.id]=TM[s.id].st;return {date:todayStr(),t}}
+function ensureBaseline(){ if(!canPost()||!eventDay()) return; if(S.announced&&S.announced.date===todayStr()) return; S.announced=baseline(); save() }
+function timeChanges(){
+  const k=eventDay(), A=S.announced; if(!k||!A||A.date!==todayStr()) return [];
+  return daySessions(k).map((s,idx)=>({s,idx,from:A.t[s.id],to:TM[s.id].st})).filter(c=>c.from!=null&&c.from!==c.to);
+}
+function changeLines(C){ const out=[]; let i=0;
+  while(i<C.length){ let j=i; const dl=C[i].to-C[i].from;
+    while(j+1<C.length&&C[j+1].to-C[j+1].from===dl&&C[j+1].idx===C[j].idx+1) j++;
+    const a=C[i], w=dl>0?`延後 ${dl} 分`:`提早 ${-dl} 分`;
+    out.push(j>i?`從「${a.s.title}」起${w}，共 ${j-i+1} 個時段（${a.s.title} 改到 ${toS(a.to)}）`:`「${a.s.title}」改到 ${toS(a.to)}（原 ${toS(a.from)}）`); i=j+1 }
+  return out }
+function timeBar(){ if(!canPost()) return ''; ensureBaseline(); const C=timeChanges(); if(!C.length) return '';
+  return `<div class="tbar"><b>今天的時間有變動，還沒通知大家</b>${changeLines(C).map(x=>`<div>${esc(x)}</div>`).join('')}<div class="btns"><button class="btn pri" data-act="tPub">發佈成佈告</button><button class="btn" data-act="tPubLine">發佈並複製到 LINE</button><button class="btn" data-act="tSkip">不用通知</button></div></div>` }
 function lineText(n){return `【${S.event.name}・臨時通知】\n${n.text}\n（${fmtT(n.at)}）`}
 async function copyText(tx){
   try{ if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(tx);toast('已複製，去 LINE 群組貼上');return true} }catch(e){}
@@ -675,24 +861,25 @@ function openNotices(){
   const all=(S.notices||[]).slice().sort((a,b)=>b.at-a.at);
   const row=n=>`<div class="task" data-nid="${n.id}" style="${n.off?'opacity:.5':''}"><div style="white-space:pre-wrap;font-weight:600">${esc(n.text)}</div>
     <div class="meta" style="gap:8px;flex-wrap:wrap"><span>${fmtT(n.at)}${n.off?'・已收起':''}</span><span style="flex:1"></span>
-    <button class="btn" data-act="nLine">複製到 LINE</button>${navigator.share?'<button class="btn" data-act="nShare">分享…</button>':''}${RO?'':`<button class="btn" data-act="nOff">${n.off?'再顯示':'收起'}</button>`}</div></div>`;
-  sheet(`<h2>臨時佈告</h2>${RO?`<p class="note" style="margin-top:0">要發佈告，請先按右上「字」打開「可以修改」。</p>`:
+    <button class="btn" data-act="nLine">複製到 LINE</button>${navigator.share?'<button class="btn" data-act="nShare">分享…</button>':''}${!canPost()?'':`<button class="btn" data-act="nOff">${n.off?'再顯示':'收起'}</button>`}</div></div>`;
+  sheet(`<h2>臨時佈告</h2>${!canPost()?`<p class="note" style="margin-top:0">${U.side==='支援'?'只有要登入的角色（例如總內護）能發佈告；你可以看、可以複製到 LINE。':U.side==='單位'?'支援單位只能看佈告。':'要發佈告，請先按右上「字」打開「可以修改」。'}</p>`:
    `<label class="f"><span>新佈告（會顯示在每一頁最上方）</span><textarea id="nTx" placeholder="例：下午分享改到 2 樓，15:30 開始" style="min-height:70px"></textarea></label>
-    <label class="f"><span>發佈的人（可空白）</span><input id="nBy" placeholder="例：總內護"></label>
+    <label class="f"><span>發佈的人（可空白）</span><input id="nBy" placeholder="例：總內護" value="${esc(U.side==='支援'?U.myRole:'')}"></label>
     <div class="btns"><button class="btn pri" data-act="nAdd">發佈</button><button class="btn" data-act="nAddLine">發佈並複製到 LINE</button></div>`}
    <h3>${all.length?'所有佈告':'還沒有佈告'}</h3>${all.map(row).join('')}
    <div class="btns"><button class="btn" data-act="close">關閉</button></div>`);
 }
 /* ---------- check-in ---------- */
 function rosterGroups(){const g=[];for(const p of S.roster||[]){const k=p.group||'未分組';if(!g.includes(k))g.push(k)}return g}
-function vChk(){
+function chkView(o={}){
   if(window.Remote&&Remote.hideRoster()){$('#view').innerHTML=`<div style="padding:24px 16px;text-align:center"><p>報到名單只有登入的人看得到。</p><p class="note">要報到，請到選單「共用資料」用 Google 登入（要在管理名單裡）。</p><div class="btns" style="justify-content:center"><button class="btn pri" data-act="sync">共用資料</button></div></div>`;return}
-  const R=S.roster||[]; const nIn=R.filter(p=>p.in).length;
+  const sup=U.side==='支援', can=sup?!!o.can:!RO, adm=!sup&&!RO;
+  const R=(S.roster||[]).filter(p=>!o.only||(p.group||'未分組')===o.only); const nIn=R.filter(p=>p.in).length;
   let h='';
   if(!R.length){
     h+=`<div style="padding:24px 16px;text-align:center"><div style="width:64px;height:64px;margin:10px auto;color:var(--ink3)">${ic('check',1.2)}</div>
      <p>還沒有報到名單。</p><p class="note">匯入報名 Excel（要有「姓名」欄，有「組別」欄更好），名字只存在這支手機。</p>
-     <div class="btns" style="justify-content:center"><button class="btn pri" data-act="rImp">匯入報名名單</button><button class="btn" data-act="rAdd">一位一位加</button></div></div>`;
+     ${adm?'<div class="btns" style="justify-content:center"><button class="btn pri" data-act="rImp">匯入報名名單</button><button class="btn" data-act="rAdd">一位一位加</button></div>':''}</div>`;
     $('#view').innerHTML=h; return;
   }
   const pct=Math.round(nIn*100/R.length);
@@ -700,14 +887,15 @@ function vChk(){
    <div class="chk-bar"><i style="width:${pct}%"></i></div>
    <div class="sub" style="margin:0 12px 8px;display:flex;gap:8px;align-items:center"><div class="seg">${['未到','已到','全部'].map(f=>`<button data-act="rF" data-v="${f}" class="${U.chkF===f?'on':''}">${f}</button>`).join('')}</div>
    <input id="rQ" placeholder="找名字" value="${esc(U.chkQ)}" style="flex:1;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)"></div>`;
-  if(RO) h+=`<p class="note" style="margin:0 12px 8px">目前是只看。要勾報到，請按右上「字」打開「可以修改」。</p>`;
+  if(o.only) h+=`<p class="note" style="margin:0 12px 8px">只顯示「${esc(o.only)}」。</p>`;
+  if(!can) h+=`<p class="note" style="margin:0 12px 8px">${sup?'你的角色只能看報到名單，不能勾。':'目前是只看。要勾報到，請按右上「字」打開「可以修改」。'}</p>`;
   for(const g of rosterGroups()){
-    const ps=R.filter(p=>(p.group||'未分組')===g); const gi=ps.filter(p=>p.in).length;
+    const ps=R.filter(p=>(p.group||'未分組')===g); if(!ps.length) continue; const gi=ps.filter(p=>p.in).length;
     const show=ps.filter(p=>(U.chkF==='全部'||(U.chkF==='已到')===!!p.in)&&(!U.chkQ||p.name.includes(U.chkQ)));
     h+=`<div class="chk-g"><span>${esc(g)}</span><span>${gi}/${ps.length}</span></div>`;
     h+=show.map(p=>`<button class="chk-p ${p.in?'in':''}" data-chk="${p.id}"><span class="bx">${p.in?ic('check',2.4).replace('<circle cx="12" cy="12" r="9"/>',''):''}</span><span class="nm">${esc(p.name)}${p.note?`<small>　${esc(p.note)}</small>`:''}</span><small>${p.in?fmtT(p.in).split(' ')[1]:''}</small></button>`).join('')||`<p class="note" style="margin:0 12px 6px">${U.chkF==='未到'?'這組都到了':'—'}</p>`;
   }
-  h+=`<div class="btns" style="margin:14px 12px"><button class="btn" data-act="rShare">複製未到名單</button><button class="btn" data-act="rExp">匯出報到表</button>${RO?'':'<button class="btn" data-act="rAdd">加一位</button><button class="btn" data-act="rImp">重新匯入名單</button><button class="btn dan" data-act="rReset">清除所有勾選</button>'}</div>`;
+  h+=`<div class="btns" style="margin:14px 12px"><button class="btn" data-act="rShare">複製未到名單</button><button class="btn" data-act="rExp">匯出報到表</button>${!adm?'':'<button class="btn" data-act="rAdd">加一位</button><button class="btn" data-act="rImp">重新匯入名單</button><button class="btn dan" data-act="rReset">清除所有勾選</button>'}</div>`;
   $('#view').innerHTML=h;
   const q=$('#rQ'); q.oninput=()=>{U.chkQ=q.value; const pos=q.selectionStart; vChk(); const q2=$('#rQ'); q2.focus(); try{q2.setSelectionRange(pos,pos)}catch(e){}};
 }
@@ -735,6 +923,198 @@ function exportRoster(){
   exportXlsxWith(sh,`${S.event.name}_報到表.xlsx`);
 }
 
+/* ---------- entrances, tabs, definition ---------- */
+function entranceHTML(){
+  const roles=ROLES;
+  let h=`<h2 style="font-family:var(--serif)">這次你從哪裡進來？</h2>
+   <button class="ent ${U.side==='籌辦'?'on':''}" data-side="籌辦"><b>活動籌辦</b><span>${SIDES['籌辦'].note}</span></button>
+   <div class="ent ${U.side==='支援'?'on':''}" style="cursor:default"><b>活動支援</b><span>${SIDES['支援'].note}。請點你的角色：</span>
+   <div class="rch">${roles.map(r=>`<button data-side="支援" data-r="${esc(r)}" class="${U.side==='支援'&&U.myRole===r?'on':''}"><span class="dot" style="background:${roleColor(r)}"></span>${esc(r)}</button>`).join('')}</div></div>`;
+  if(U.side==='支援'&&U.myRole&&(permOf('groups',U.myRole)==='own'||permOf('roster',U.myRole)==='own')) h+=groupPick();
+  const us=S.def.units||[];
+  if(us.length) h+=`<div class="ent ${U.side==='單位'?'on':''}" style="cursor:default"><b>支援單位</b><span>${SIDES['單位'].note}。請點你的單位：</span>
+   <div class="rch">${us.map(u=>`<button data-side="單位" data-u="${esc(u.id)}" class="${U.side==='單位'&&U.myUnit===u.id?'on':''}">${esc(u.name)}</button>`).join('')}</div></div>`;
+  return h;
+}
+function allGroups(){const g=[];for(const x of S.groups)if(x.group&&!g.includes(x.group))g.push(x.group);for(const k of rosterGroups())if(k!=='未分組'&&!g.includes(k))g.push(k);return g}
+function groupPick(){return `<div class="f" style="margin-top:6px"><span>你帶哪一組？（你的角色只看自己這組）</span><div class="rch">${allGroups().map(g=>`<button data-myg="${esc(g)}" class="${U.myGroup===g?'on':''}">${esc(g)}</button>`).join('')}</div></div>`}
+function loginLine(){const R=window.Remote; if(!R||!R.on) return '';
+  if(R.user) return `已登入${R.editor?'，可以輸入資料':'（這個帳號只能看）'}`;
+  return `要輸入資料的人（籌辦、報到、總護）<br><button data-act="rmLogin">用 Google 登入</button>`}
+function vEntrance(){
+  const e=S.event, ds=Object.values(e.days).map(d=>d.date?d.date.slice(5).replace('-','/'):'').filter(Boolean).join('、');
+  const pk=U.hpick||null, us=S.def.units||[];
+  const tile=(k,i,t,sub,at)=>`<button class="hm-t ${pk===k?'open':''}" ${at}><span class="ico">${ic(i)}</span><span class="tx"><b>${t}</b><small>${sub}</small></span><span class="ar">${pk===k?'⌄':'›'}</span></button>`;
+  let h=`<div class="home"><div class="hm-ev"><div class="mk"></div><div class="hm-nm">${esc(TOOL_NAME)}</div><div class="hm-sb">${esc(TOOL_SUB)}</div><div class="hm-act"><h2>${esc(e.name)}</h2><p>${esc([e.place,ds].filter(Boolean).join('・'))}</p></div></div>`;
+  h+=tile('籌辦','gear','活動籌辦','規劃流程、人員、素材','data-side="籌辦"');
+  h+=tile('支援','users','活動支援','當天工作人員，點了選角色','data-hpick="支援"');
+  if(pk==='支援') h+=`<div class="hm-sub"><div class="rch">${ROLES.map(r=>`<button data-side="支援" data-r="${esc(r)}" class="${U.myRole===r?'on':''}"><span class="dot" style="background:${roleColor(r)}"></span>${esc(r)}</button>`).join('')}</div></div>`;
+  if(us.length){ h+=tile('單位','home','支援單位','香積、交通、場佈等','data-hpick="單位"');
+    if(pk==='單位') h+=`<div class="hm-sub"><div class="rch">${us.map(u=>`<button data-side="單位" data-u="${esc(u.id)}" class="${U.myUnit===u.id?'on':''}">${esc(u.name)}</button>`).join('')}</div></div>`; }
+  h+=`<div class="hm-foot">${loginLine()}</div></div>`;
+  $('#view').innerHTML=h;
+}
+function goHome(){ if(U.side==='支援'||U.side==='單位') U.hpick=U.side; U.side=null; lsSet(NS+':side',''); document.querySelectorAll('.mask').forEach(x=>x.remove()); scrollTo(0,0); render() }
+window.goHome=goHome;
+function openSide(){
+  if(!U.side) return goHome();
+  let h=`<h2 style="font-family:var(--serif)">${U.side==='支援'?'活動支援・'+esc(U.myRole||''):U.side==='單位'?'支援單位・'+esc((((S.def.units||[]).find(u=>u.id===U.myUnit))||{}).name||''):'活動籌辦'}</h2>`;
+  if(U.side==='支援'&&U.myRole&&(permOf('groups',U.myRole)==='own'||permOf('roster',U.myRole)==='own')) h+=groupPick();
+  {
+    const L=tabOrder(), A=SIDES[U.side].all, rest=A.filter(k=>!L.includes(k));
+    h+=`<h3>${U.side}要出現的頁籤</h3><p class="note" style="margin-top:0">勾選要的頁籤，用 ↑↓ 排順序。記在這支手機上。</p>`;
+    h+=L.map((k,i)=>`<div class="tk on"><button class="bx" data-tk="${k}" aria-label="取消">✓</button><span class="nm">${TAB_DEF[k][0]}${tabAllowed(k)?'':'<small class="d">（你的角色看不到）</small>'}</span><button class="mv" data-tu="${k}" ${i?'':'disabled'}>↑</button><button class="mv" data-td="${k}" ${i<L.length-1?'':'disabled'}>↓</button></div>`).join('');
+    h+=rest.map(k=>`<div class="tk off"><button class="bx" data-tk="${k}" aria-label="加入"></button><span class="nm">${TAB_DEF[k][0]}</span></div>`).join('');
+    h+=`<div class="btns"><button class="btn" data-act="tabDflt">回到預設頁籤</button><button class="btn pri" data-act="close">完成</button></div><div class="btns"><button class="btn" data-act="goHome" style="width:100%">回首頁換入口</button></div>`;
+  }
+  const m=sheet(h); m.dataset.side='1';
+}
+function setTabs(L){lsSet(NS+':tabs:'+U.side,JSON.stringify(L))}
+function setSide(side,role,unit){
+  U.side=side; lsSet(NS+':side',side); if(side==='單位'){U.myUnit=unit||U.myUnit; lsSet(NS+':myunit',U.myUnit)}
+  {const k=eventDay(); if(k) U.day=k}
+  if(side==='支援'){U.myRole=role||U.myRole; lsSet(NS+':myrole',U.myRole); U.role=U.myRole||'全部'} else U.role='全部';
+  U.lanes=false; const T=myTabs(); U.tab=T[0]||SIDES[side].dflt[0];
+}
+function vDef(){
+  const e=S.event,D=S.def,ed=canEdit(),ro=ed?'':' readonly',dis=ed?'':' disabled',ks=dayKeys();
+  let h=ed?'':`<p class="note" style="margin-top:0">${esc(lockMsg())}</p>`;
+  h+=`<div class="sec"><h2>活動資料</h2>
+   <label class="f"><span>活動名稱</span><input data-vf="name" value="${esc(e.name)}"${ro}></label>
+   <div class="row"><label class="f"><span>地點</span><input data-vf="place" value="${esc(e.place||'')}"${ro}></label><label class="f"><span>這次的籌辦人</span><input data-df="organizer" value="${esc(D.organizer||'')}" placeholder="例：籌辦甲"${ro}></label></div></div>`;
+  h+=`<div class="sec"><h2>天數與時段 <small>${ks.length} 天</small></h2>`;
+  for(const k of ks){
+    const L=daySessions(k), a=L.length?toS(TM[L[0].id].st):'', b=L.length?toS(TM[L[L.length-1].id].en):'';
+    h+=`<div class="dayc"><div class="row" style="align-items:center;margin-bottom:6px"><b style="font-family:var(--serif);font-size:calc(17px*var(--fs,1))">${dayName(k)}</b><span class="d" style="flex:1;color:var(--ink2)">${L.length} 個時段${L.length?`，${a}–${b}`:''}</span>${ed&&ks.length>1?`<button class="btn dan" data-act="delDay" data-k="${k}" style="flex:none">刪除這天</button>`:''}</div>
+     <div class="row"><label class="f"><span>日期</span><input type="date" data-vd="${k}" data-k="date" value="${esc(e.days[k].date||'')}"${ro}></label><label class="f"><span>開始時間</span><input type="time" data-vd="${k}" data-k="start" value="${esc(e.days[k].start||'')}"${ro}></label></div>
+     <button class="btn" data-act="goDay" data-k="${k}" style="width:100%">看、改這天的時段 ›</button></div>`;
+  }
+  if(ed) h+=`<div class="btns"><button class="btn" data-act="addDay">＋ 加一天（空白）</button>${ks.length?'<button class="btn" data-act="addDay" data-copy="1">＋ 加一天（照最後一天的時段）</button>':''}</div>`;
+  h+=`</div><div class="sec"><h2>角色 <small>${D.roles.length} 個</small></h2><p class="note" style="margin-top:0">改名字時，工作和人員上的角色會一起改。勾「要登入」的是需要輸入資料的角色，例如報到、臨時佈告、時間微調。</p>`;
+  for(const r of D.roles){
+    const nT=S.tasks.filter(t=>t.role===r.name).length, nP=S.people.filter(p=>p.role===r.name).length;
+    h+=`<div class="li" data-rn="${esc(r.name)}" style="align-items:center"><span class="dot" style="background:${r.color};width:1em;height:1em"></span><input data-rname value="${esc(r.name)}"${ro} style="flex:1;min-width:0;border:1px solid var(--line2);border-radius:8px;padding:6px 8px;font-size:calc(15px*var(--fs,1))">
+     <span class="d" style="flex:none;color:var(--ink2)">${nT} 條・${nP} 人</span>
+     <label style="flex:none;display:flex;align-items:center;gap:3px;font-size:calc(13px*var(--fs,1))"><input type="checkbox" data-rlogin ${r.login?'checked':''}${dis} style="width:20px;height:20px">要登入</label>${ed?'<button data-act="delRole" aria-label="刪除角色" style="color:#A33;padding:0 6px;flex:none">✕</button>':''}</div>`;
+  }
+  if(ed) h+=`<div class="row" style="margin-top:8px"><input id="newRoleName" placeholder="新角色名稱，例：報到" style="flex:1;min-width:0;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:calc(15px*var(--fs,1))"><button class="btn" data-act="addRole" style="flex:none">＋ 加角色</button></div>`;
+  h+=`</div><div class="sec"><h2>名單誰能看</h2><p class="note" style="margin-top:0">「活動支援」照這張表顯示名單。可以勾報到的角色，一定看得到報到名單。</p>
+   <div class="pgrid"><table><tr><th>角色</th><th>分組名單</th><th>報到名單</th><th style="text-align:center">可勾報到</th></tr>`;
+  const sel=(k,r)=>`<select data-perm="${k}" data-r="${esc(r)}"${dis}>${PERM_OPTS.map(([v,n])=>`<option value="${v}" ${(permOf(k,r)||'none')===v?'selected':''}>${n}</option>`).join('')}</select>`;
+  for(const r of ROLES) h+=`<tr><td><span class="dot" style="background:${roleColor(r)}"></span>${esc(r)}</td><td>${sel('groups',r)}</td><td>${sel('roster',r)}</td><td style="text-align:center"><input type="checkbox" data-perm="checkin" data-r="${esc(r)}" ${permOf('checkin',r)?'checked':''}${dis}></td></tr>`;
+  h+=`</table></div><p class="note">誰能登入的實際名單，在選單「共用資料」裡設定。</p></div>`;
+  h+=`<div class="sec"><h2>支援單位 <small>${D.units.length} 個</small></h2><p class="note" style="margin-top:0">從「支援單位」入口進來的人，看得到報名人數、報到情形、總人數、臨時佈告，和你寫給他們的話。不用登入，只能看。</p>`;
+  for(const u of D.units) h+=`<div class="dayc" data-uid="${esc(u.id)}"><div class="row" style="align-items:center;margin-bottom:6px"><input data-uf="name" value="${esc(u.name)}"${ro} style="flex:1;min-width:0;border:1px solid var(--line2);border-radius:8px;padding:6px 8px;font-size:calc(15px*var(--fs,1))">${ed?'<button data-act="delUnit" aria-label="刪除單位" style="color:#A33;padding:0 6px;flex:none">✕</button>':''}</div>
+   <label class="f"><span>要告訴他們的事</span><textarea data-uf="note" placeholder="例：午齋 11:40；素食 2 位；聯絡人：籌辦甲"${ro}>${esc(u.note||'')}</textarea></label></div>`;
+  if(ed) h+=`<div class="row" style="margin-top:8px"><input id="newUnitName" placeholder="新單位，例：醫護" style="flex:1;min-width:0;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:calc(15px*var(--fs,1))"><button class="btn" data-act="addUnit" style="flex:none">＋ 加單位</button></div>`;
+  h+=`</div>`;
+  $('#view').innerHTML=h;
+}
+function renameRole(old,nv){
+  const r=S.def.roles.find(x=>x.name===old); r.name=nv;
+  S.tasks.forEach(t=>{if(t.role===old)t.role=nv}); S.people.forEach(p=>{if(p.role===old)p.role=nv});
+  for(const k of ['groups','roster','checkin']){const P=S.def.perm[k]; if(old in P){P[nv]=P[old];delete P[old]}}
+  if(U.role===old)U.role=nv; if(U.myRole===old){U.myRole=nv;lsSet(NS+':myrole',nv)}
+}
+function addDay(copy){
+  const ks=dayKeys(), last=ks[ks.length-1], k=String((+last||0)+1), L=S.event.days[last]||{};
+  let date=''; if(L.date){const d=new Date(L.date+'T00:00:00');d.setDate(d.getDate()+1);date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  S.event.days[k]={date,start:L.start||'08:30'};
+  if(copy&&last) for(const s of daySessions(last)){const id=uid('S');S.sessions.push({...JSON.parse(JSON.stringify(s)),id,day:+k,orig:''});
+    S.tasks.filter(t=>t.s===s.id).forEach(t=>S.tasks.push({...JSON.parse(JSON.stringify(t)),id:uid('T'),s:id,done:false}))}
+  S.people.forEach(p=>{p.avail=p.avail||{};p.avail[k]=true});
+  return k;
+}
+function delDay(k){
+  const ids=new Set(daySessions(k).map(s=>s.id));
+  S.sessions=S.sessions.filter(s=>!ids.has(s.id)); S.tasks=S.tasks.filter(t=>!ids.has(t.s));
+  const ks=dayKeys(), nd={}; let n=0; const map={};
+  for(const x of ks){ if(x===k) continue; n++; map[x]=String(n); nd[String(n)]=S.event.days[x] }
+  S.event.days=nd; S.sessions.forEach(s=>{s.day=+map[String(s.day)]});
+  S.people.forEach(p=>{const a={};for(const x of ks) if(x!==k) a[map[x]]=!(p.avail&&p.avail[x]===false); p.avail=a});
+  U.day='1';
+}
+/* ---------- support views ---------- */
+function vToday(){
+  if(U.lanes||isLand()) return vLanes();
+  const d=U.day, list=daySessions(d), r=U.side==='支援'?U.myRole:'', isT=S.event.days[d].date===todayStr(), now=nowMin();
+  let h=isT?`<p class="note" style="margin-top:0">今天是${dayName(d)}，現在 ${toS(now)}</p>`:'';
+  for(const s of list){ const t=TM[s.id]; if(HIDE.staff&&s.aud!=='全體') continue;
+    const cur=isT&&t.st<=now&&now<t.en, past=isT&&t.en<=now;
+    const my=r?S.tasks.filter(x=>x.s===s.id&&x.role===r):[];
+    const line=my.length?String(my[0].text||'').split('\n')[0]+(my.length>1?`（還有 ${my.length-1} 條）`:''):'';
+    h+=`<button class="big k-${s.kind}${cur?' now':''}${past?' past':''}" data-open="${s.id}"><div class="tm">${toS(t.st)}<small>到 ${toS(t.en)}</small></div><div class="b"><div class="t">${esc(s.title)}${cur?'<span class="nowt">現在</span>':''}</div>${line&&!HIDE.body?`<div class="my">${esc(line)}</div>`:''}</div></button>`;
+  }
+  if(!list.length) h+='<p class="note">這天還沒有時段。</p>';
+  else if(!HIDE.help) h+=`<p class="note">點時段看${r?'你的細項工作':'內容'}。${U.side==='支援'&&canPost()?'你可以在時段裡微調時間。':''}</p>`;
+  $('#view').innerHTML=h;
+  if(isT&&U.nowDone!==d){U.nowDone=d; setTimeout(()=>{const x=document.querySelector('.big.now'); x&&x.scrollIntoView&&x.scrollIntoView({block:'center'})},60)}
+}
+function vLog(){
+  const can=canPost(), sp=seePriv();
+  const L=(S.logs||[]).filter(x=>!x.priv||sp).sort((a,b)=>(!!a.done-!!b.done)||b.at-a.at);
+  let h='';
+  if(can) h+=`<div class="sec"><h2>記一筆</h2><label class="f"><span>誰（可空白）</span><input id="lgWho" placeholder="例：學員3"></label>
+   <label class="f"><span>狀況</span><textarea id="lgTx" placeholder="例：學員3 膝蓋不舒服，改坐椅子"></textarea></label>
+   <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lgPv" style="width:22px;height:22px;flex:none"><span style="margin:0">健康或私人的事：只有籌辦、總內護、法師看得到</span></label>
+   <div class="btns"><button class="btn pri" data-act="lgAdd">記下來</button></div><p class="wait">一般狀況大家都看得到；私人紀錄誰能看，待你確認</p></div>`;
+  else h+=`<p class="note" style="margin-top:0">${U.side==='支援'?'只有要登入的角色（例如總內護）能記狀況；這裡顯示大家都能看的紀錄。':esc(lockMsg())}</p>`;
+  h+=L.map(x=>`<div class="lg${x.priv?' pv':''}${x.done?' dn':''}" data-lid="${esc(x.id)}"><div class="h"><span>${fmtT(x.at)}</span>${x.by?`<span>${esc(x.by)}</span>`:''}${x.priv?'<span style="color:#7A5C8A">私人</span>':''}<span style="flex:1"></span>${can?`<button class="btn" data-act="lgDone" style="padding:2px 10px">${x.done?'再打開':'已處理'}</button><button data-act="lgDel" aria-label="刪除" style="color:#A33;padding:0 4px">✕</button>`:x.done?'<span>已處理</span>':''}</div><div class="x">${x.who?`<b>${esc(x.who)}</b>　`:''}${esc(x.text)}</div></div>`).join('')||'<p class="note">還沒有紀錄。</p>';
+  $('#view').innerHTML=h;
+}
+function unitStats(){
+  const R=S.roster||[], k=eventDay()||U.day, staff=realPeople().filter(p=>!(p.avail&&p.avail[k]===false)).length;
+  const r=window.Remote&&Remote.stats, sh=window.Remote&&Remote.hideRoster();
+  if(sh) return r&&r.reg!=null?{reg:r.reg,in:r.in,staff}:{reg:null,in:null,staff};
+  if(R.length) return {reg:R.length,in:R.filter(p=>p.in).length,staff};
+  if(r&&r.reg!=null) return {reg:r.reg,in:r.in,staff};
+  return {reg:null,in:null,staff};
+}
+function vUnit(){
+  const us=S.def.units||[], u=us.find(x=>x.id===U.myUnit);
+  if(!u){$('#view').innerHTML=`<p class="note">請先選你的單位。</p><div class="btns"><button class="btn pri" data-act="side">選單位</button></div>`;return}
+  const st=unitStats(), n=v=>v==null?'—':v;
+  let h=`<div class="sec"><h2>${esc(u.name)}</h2><div class="stat"><div><b>${n(st.reg)}</b><span>報名學員</span></div><div><b style="color:var(--jade)">${n(st.in)}</b><span>已報到</span></div><div><b>${st.staff}</b><span>工作人員</span></div><div><b>${st.reg==null?'—':st.reg+st.staff}</b><span>總人數</span></div></div>`;
+  if(st.reg==null) h+=`<p class="note">報名名單還沒放上來，人數之後會出現。</p>`;
+  if(u.note) h+=`<div class="lg"><div class="h">籌辦寫給你們的話</div><div class="x">${esc(u.note)}</div></div>`;
+  h+=`<p class="note">報到時人數會跟著更新。臨時佈告會出現在最上方；時間表在「今天」頁籤。</p></div>`;
+  $('#view').innerHTML=h;
+}
+function vMine(){
+  const r=U.myRole;
+  if(!r){$('#view').innerHTML=`<div style="padding:16px 4px"><p>請先選你的角色。</p><div class="btns"><button class="btn pri" data-act="side">選角色</button></div></div>`;return}
+  const d=U.day; let h=`<div class="sec"><h2><span class="dot" style="background:${roleColor(r)}"></span>${esc(r)}・${dayName(d)}</h2>`; let n=0;
+  for(const s of daySessions(d)){
+    const t=TM[s.id], xs=S.tasks.filter(x=>x.s===s.id&&x.role===r);
+    const lines=(r==='法師'&&s.outline?[{text:s.outline,tm:t.st}]:[]).concat(xs.map(x=>({text:x.text,tm:taskTime(x)??t.st})));
+    for(const L of lines){n++; h+=`<div class="mine" data-open="${s.id}"><div class="tm">${toS(L.tm)}</div><div class="b"><div class="st">${esc(s.title)}・${toS(t.st)}–${toS(t.en)}</div><div class="tx">${esc(L.text)}</div></div></div>`}
+  }
+  if(!n) h+=`<p class="note">這天沒有寫給「${esc(r)}」的工作。</p>`;
+  const ps=S.people.filter(p=>p.role===r&&!(p.avail&&p.avail[d]===false)).map(p=>p.name);
+  if(ps.length) h+=`<p class="note">這天擔任${esc(r)}的有：${ps.map(esc).join('、')}</p>`;
+  $('#view').innerHTML=h+`</div>`;
+}
+const membersOf=g=>(g.members||'').split(/[、,，\n]+/).map(x=>x.trim()).filter(Boolean);
+function vGrp(){
+  const r=U.myRole, lv=permOf('groups',r)||'none'; let h='';
+  if(lv==='none') h=`<p class="note">你的角色看不到分組名單。</p>`;
+  else if(lv==='count'){ h=`<div class="sec"><h2>分組人數</h2>`+S.groups.map(g=>`<div class="li"><div class="b"><div class="n">${esc(g.group)}</div></div><div class="d">${membersOf(g).length} 位</div></div>`).join('')+`</div><p class="note">你的角色只看得到人數。</p>`; }
+  else { if(lv==='own'&&!U.myGroup){$('#view').innerHTML=groupPick();return}
+    const G=lv==='own'?S.groups.filter(g=>g.group===U.myGroup):S.groups;
+    h=G.map(g=>`<div class="gcard"><h3>${esc(g.group)} <small class="d" style="font-family:var(--sans);font-weight:400">${membersOf(g).length} 位</small></h3>${g.leader||g.assistant?`<div class="d" style="margin-bottom:6px">${g.leader?'帶組：'+esc(g.leader):''}${g.assistant?'　助理監香：'+esc(g.assistant):''}</div>`:''}<div class="mm">${membersOf(g).map(n=>`<span>${esc(n)}</span>`).join('')||'<i class="d">還沒有組員</i>'}</div></div>`).join('')||'<p class="note">還沒有分組。</p>';
+    if(lv==='own') h+=`<p class="note">只顯示你帶的組。<button data-act="side" style="text-decoration:underline">換組</button></p>`; }
+  $('#view').innerHTML=h;
+}
+function vChk(){
+  if(U.side!=='支援') return chkView();
+  const r=U.myRole, can=!!permOf('checkin',r); let lv=permOf('roster',r)||'none'; if(can&&(lv==='none'||lv==='count')) lv='all';
+  if(lv==='none'){$('#view').innerHTML=`<p class="note">你的角色看不到報到名單。</p>`;return}
+  if(lv==='count'){const R=S.roster||[], nIn=R.filter(p=>p.in).length;
+    $('#view').innerHTML=`<div class="chk-sum"><div><b style="color:var(--jade)">${nIn}</b>已到</div><div><b style="color:var(--accent)">${R.length-nIn}</b>未到</div><div><b>${R.length}</b>共</div></div>`+rosterGroups().map(g=>{const ps=R.filter(p=>(p.group||'未分組')===g);return `<div class="chk-g"><span>${esc(g)}</span><span>${ps.filter(p=>p.in).length}/${ps.length}</span></div>`}).join('')+`<p class="note" style="margin:8px 12px">你的角色只看得到人數。</p>`;return}
+  if(lv==='own'&&!U.myGroup){$('#view').innerHTML=groupPick();return}
+  chkView({only:lv==='own'?U.myGroup:null,can});
+}
+
 /* ---------- session sheet ---------- */
 function sheet(html,onClose){
   const m=document.createElement('div'); m.className='mask'; m.innerHTML=`<div class="sheet"><div class="bar"></div>${html}</div>`;
@@ -743,34 +1123,57 @@ function sheet(html,onClose){
 }
 function closeSheet(){document.querySelectorAll('.mask').forEach(x=>x.remove()); render()}
 function openSess(id){
-  U.sel=id; const s=sessOf(id); const t=TM[id];
+  if(SUP()) return openSessSup(id);
+  U.sel=id; const s=sessOf(id); const t=TM[id]; const ed=canEdit(); const ro=ed?'':' readonly', dis=ed?'':' disabled';
   const ts=S.tasks.filter(x=>x.s===id);
   const mats=S.materials.filter(m=>(m.sessions||'').split(',').includes(id));
   const meds=S.media.filter(m=>(m.sessions||'').split(',').includes(id));
-  let h=`<h2>${esc(s.title)}</h2><div class="d" style="color:var(--ink2);font-size:calc(13px*var(--fs,1));margin:-6px 0 10px">${toS(t.st)}–${toS(t.en)}${s.orig&&toM(s.orig)!==t.st?`（原 ${s.orig}）`:''}${s.note?'｜'+esc(s.note):''}</div>
-  <label class="f"><span>單元名稱</span><input data-sf="title" value="${esc(s.title)}"></label>
-  <div class="row"><label class="f"><span>分鐘</span><div class="step"><button data-st="-5">−</button><input data-sf="min" type="number" inputmode="numeric" value="${s.min}"><button data-st="5">＋</button></div></label>
-  <label class="f"><span>類型</span><select data-sf="kind">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}" ${s.kind===k?'selected':''}>${v}</option>`).join('')}</select></label></div>
-  <div class="row"><label class="f"><span>對象</span><select data-sf="aud"><option ${s.aud==='全體'?'selected':''}>全體</option><option ${s.aud!=='全體'?'selected':''}>工作人員</option></select></label>
-  <label class="f"><span>鎖定開始時間（如午齋）</span><input data-sf="pin" type="time" value="${s.pin||''}"></label></div>
-  <label class="f"><span>內容大綱（法師版）</span><textarea data-sf="outline">${esc(s.outline)}</textarea></label>
-  <label class="f"><span>物資／教材</span><textarea data-sf="mat" style="min-height:44px">${esc(s.mat)}</textarea></label>`;
-  if(mats.length||meds.length) h+=`<div class="sc">${mats.map(m=>`<button data-go-mat="${m.id}">${esc(m.name)}</button>`).join('')}${meds.map(m=>`<button data-go-med="${m.id}">${esc(m.code)} ${esc(m.name)}</button>`).join('')}</div>`;
-  h+=`<h3>各角色工作</h3>`;
+  let h=`<h2>${esc(s.title)}</h2><div class="d" style="color:var(--ink2);font-size:calc(13px*var(--fs,1));margin:-6px 0 6px">${dayName(s.day)}　${toS(t.st)}–${toS(t.en)}${s.orig&&toM(s.orig)!==t.st?`（原 ${s.orig}）`:''}${s.note?'｜'+esc(s.note):''}</div>`;
+  if(!ed) h+=`<p class="note" style="margin:0 0 4px">${esc(lockMsg())}</p>`;
+  h+=`<details class="grp" ${ed?'open':''}><summary>時間</summary>
+  <div class="row"><label class="f"><span>分鐘</span><div class="step"><button data-st="-5"${dis}>−</button><input data-sf="min" type="number" inputmode="numeric" value="${s.min}"${ro}><button data-st="5"${dis}>＋</button></div></label>
+  <label class="f"><span>鎖定開始時間（如午齋）</span><input data-sf="pin" type="time" value="${s.pin||''}"${ro}></label></div>
+  <div class="row"><label class="f"><span>類型</span><select data-sf="kind"${dis}>${Object.entries(KINDS).map(([k,v])=>`<option value="${k}" ${s.kind===k?'selected':''}>${v}</option>`).join('')}</select></label>
+  <label class="f"><span>對象</span><select data-sf="aud"${dis}><option ${s.aud==='全體'?'selected':''}>全體</option><option ${s.aud!=='全體'?'selected':''}>工作人員</option></select></label></div>
+  ${ed?`<div class="btns" style="margin-top:0"><button class="btn" data-act="up">上移</button><button class="btn" data-act="down">下移</button><button class="btn" data-act="insAfter">在後面插入時段</button></div>`:''}</details>
+  <details class="grp" open><summary>內容</summary>
+  <label class="f"><span>單元名稱</span><input data-sf="title" value="${esc(s.title)}"${ro}></label>
+  <label class="f"><span>內容大綱（法師版）</span><textarea data-sf="outline"${ro}>${esc(s.outline)}</textarea></label>
+  <label class="f"><span>物資／教材</span><textarea data-sf="mat" style="min-height:44px"${ro}>${esc(s.mat)}</textarea></label>
+  ${mats.length||meds.length?`<div class="sc">${mats.map(m=>`<button data-go-mat="${m.id}">${esc(m.name)}</button>`).join('')}${meds.map(m=>`<button data-go-med="${m.id}">${esc(m.code)} ${esc(m.name)}</button>`).join('')}</div>`:''}</details>`;
+  const focus=U.side==='支援'?U.myRole:(U.role!=='全部'&&U.role!=='張貼'?U.role:null);
+  h+=`<details class="grp" open><summary>各角色工作（${ts.length} 條）</summary>`;
   for(const r of ROLES){
     const xs=ts.filter(x=>x.role===r); if(!xs.length) continue;
-    h+=`<div style="font-size:calc(13px*var(--fs,1));font-weight:600;margin:10px 0 4px">${r}</div>`;
-    for(const x of xs) h+=taskBox(x);
+    const op=!focus||focus===r;
+    h+=`<details class="rl" ${op?'open':''}><summary><span class="dot" style="background:${roleColor(r)}"></span>${esc(r)}（${xs.length}）</summary>`;
+    for(const x of xs) h+=taskBox(x,ed);
+    h+=`</details>`;
   }
-  h+=`<div class="row" style="margin-top:8px"><select id="newRole" class="btn">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select><button class="btn" data-act="addTask">＋ 加一條工作</button></div>
-  <div class="btns"><button class="btn" data-act="up">上移</button><button class="btn" data-act="down">下移</button><button class="btn" data-act="insAfter">在後面插入時段</button><button class="btn dan" data-act="delSess">刪除時段</button><button class="btn pri" data-act="close">完成</button></div>`;
+  if(!ts.length) h+=`<p class="note" style="margin:0 0 6px">這個時段還沒寫工作。</p>`;
+  if(ed) h+=`<div class="row" style="margin-top:8px"><select id="newRole" class="btn">${ROLES.map(r=>`<option ${r===focus?'selected':''}>${esc(r)}</option>`).join('')}</select><button class="btn" data-act="addTask">＋ 加一條工作</button></div>`;
+  h+=`</details><div class="btns">${ed?'<button class="btn dan" data-act="delSess">刪除時段</button>':''}<button class="btn pri" data-act="close">完成</button></div>`;
   const m=sheet(h); m.dataset.sid=id;
 }
-function taskBox(x){
-  const tt=taskTime(x);
-  return `<div class="task" data-tid="${x.id}"><textarea data-tf="text">${esc(x.text)}</textarea>
-   <div class="meta"><input type="checkbox" data-tf="done" ${x.done?'checked':''} aria-label="完成"><span>負責</span><input type="text" data-tf="people" value="${esc(x.people)}" placeholder="名字，用、分開">
-   <span>開始後</span><input type="number" data-tf="off" value="${x.off??''}" placeholder="—"><span>分${tt!=null?'（'+toS(tt)+'）':''}</span><button data-act="delTask" aria-label="刪除" style="color:#A33;padding:0 4px">✕</button></div></div>`;
+function openSessSup(id){
+  U.sel=id; const s=sessOf(id), t=TM[id], r=U.side==='支援'?U.myRole:'';
+  const mine=r?S.tasks.filter(x=>x.s===id&&x.role===r):[];
+  let h=`<h2 style="font-size:calc(24px*var(--fs,1))">${esc(s.title)}</h2><div style="color:var(--ink2);font-size:calc(15px*var(--fs,1));margin:-4px 0 8px">${dayName(s.day)}　${toS(t.st)}–${toS(t.en)}・${s.min} 分${s.orig&&toM(s.orig)!==t.st?`（原 ${s.orig}）`:''}</div>`;
+  if(r) h+=`<div class="sec"><h3 style="margin-top:0"><span class="dot" style="background:${roleColor(r)}"></span>${esc(r)}的工作</h3>${mine.length?mine.map(x=>`<div class="mine"><div class="tm">${taskTime(x)!=null?toS(taskTime(x)):''}</div><div class="b"><div class="tx">${esc(x.text)}</div>${x.people?`<div class="st">負責：${esc(x.people)}</div>`:''}</div></div>`).join(''):'<p class="note" style="margin:0">這個時段沒有寫給你的工作。</p>'}</div>`;
+  if(U.side==='支援'&&canPost()) h+=`<div class="sec"><h3 style="margin-top:0">時間微調</h3><p class="note" style="margin-top:0">這段拉長或縮短，後面的時段會跟著移動。改了之後，畫面上方會提醒你要不要通知大家。</p><div class="btns" style="margin-top:0"><button class="btn" data-act="tAdj" data-v="-5">縮短 5 分</button><button class="btn" data-act="tAdj" data-v="5">延長 5 分</button></div></div>`;
+  h+=`<details class="grp" ${r?'':'open'}><summary>內容大綱與物資</summary><div style="white-space:pre-wrap;font-size:calc(15px*var(--fs,1))">${s.outline?esc(s.outline):'<i class="d">（沒有寫內容大綱）</i>'}</div>${s.mat?`<p style="white-space:pre-wrap"><b>物資／教材：</b>${esc(s.mat)}</p>`:''}</details>`;
+  const others=ROLES.filter(x=>x!==r&&S.tasks.some(y=>y.s===id&&y.role===x));
+  if(others.length){ h+=`<details class="grp"><summary>其他角色的工作</summary>`;
+    for(const x of others) h+=`<details class="rl"><summary><span class="dot" style="background:${roleColor(x)}"></span>${esc(x)}</summary>${S.tasks.filter(y=>y.s===id&&y.role===x).map(y=>`<div class="mine"><div class="tm">${taskTime(y)!=null?toS(taskTime(y)):''}</div><div class="b"><div class="tx">${esc(y.text)}</div></div></div>`).join('')}</details>`;
+    h+=`</details>`; }
+  h+=`<div class="btns"><button class="btn pri" data-act="close">關閉</button></div>`;
+  const m=sheet(h); m.dataset.sid=id;
+}
+function taskBox(x,ed=true){
+  const tt=taskTime(x), ro=ed?'':' readonly', dis=ed?'':' disabled';
+  return `<div class="task" data-tid="${x.id}"><textarea data-tf="text"${ro}>${esc(x.text)}</textarea>
+   <div class="meta"><input type="checkbox" data-tf="done" ${x.done?'checked':''} aria-label="完成"${dis}><span>負責</span><input type="text" data-tf="people" value="${esc(x.people)}" placeholder="名字，用、分開"${ro}>
+   <span>開始後</span><input type="number" data-tf="off" value="${x.off??''}" placeholder="—"${ro}><span>分${tt!=null?'（'+toS(tt)+'）':''}</span>${ed?'<button data-act="delTask" aria-label="刪除" style="color:#A33;padding:0 4px">✕</button>':''}</div></div>`;
 }
 
 /* ---------- map ---------- */
@@ -784,7 +1187,7 @@ function vMap(){
   const tokens={}; const tray=[]; const why={};
   const put=(z,tok)=>{(tokens[z]=tokens[z]||[]).push(tok)};
   for(const p of realPeople()){
-    if((d==1&&p.day1==='—')||(d==2&&p.day2==='—')) continue;
+    if(p.avail&&p.avail[d]===false) continue;
     const rs=rolesOf(p);
     let cands=S.tasks.filter(x=>x.s===cur.id&&involves(x,p)&&(x.off==null||x.off<=el));
     cands.sort((a,b)=>(b.off??-1)-(a.off??-1));
@@ -801,7 +1204,6 @@ function vMap(){
     if(z&&ZONES[z]) put(z,tok); else if(p.team!=='齋清學生'||cur.kind==='meal') tray.push(tok);
   }
   const stu= cur.aud!=='全體'?null: cur.kind==='meal'?'z1_dining': cur.kind==='checkin'?'z1_desk':'z3_main';
-  if(cur.aud==='全體') put(cur.kind==='meal'?'z1_dining':'z3_main',{n:'學長',c:TEAM_COLOR['學長'],task:(S.tasks.filter(x=>x.s===cur.id&&x.role==='學長').map(x=>x.text).join('；'))||'帶組員'});
   let svg=`<svg viewBox="0 0 360 520" role="img" aria-label="道場分層示意圖">
    ${[[3,8],[2,240],[1,358]].map(([f,y])=>`<text x="10" y="${y+14}" font-size="13" font-family="var(--serif)" fill="#7A7067">${f}F</text>`).join('')}
    <line x1="10" y1="232" x2="350" y2="232" stroke="#E4DDD1"/><line x1="10" y1="350" x2="350" y2="350" stroke="#E4DDD1"/>`;
@@ -813,10 +1215,10 @@ function vMap(){
     const ts=tokens[k]||[]; const cols=Math.max(1,Math.floor((z.w-8)/25));
     ts.forEach((tk,i)=>{const cx=z.x+16+(i%cols)*25, cy=z.y+31+Math.floor(i/cols)*25;
       if(cy>z.y+z.h-6) return;
-      svg+=`<g data-who="${esc(tk.n)}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="11" fill="${tk.c}"/><text x="${cx}" y="${cy+4}" font-size="11" text-anchor="middle" fill="#fff" font-family="var(--serif)">${esc(tk.n.slice(0,1)==='學'?'長':tk.n.slice(-1))}</text></g>`;});
+      svg+=`<g data-who="${esc(tk.n)}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="11" fill="${tk.c}"/><text x="${cx}" y="${cy+4}" font-size="11" text-anchor="middle" fill="#fff" font-family="var(--serif)">${esc(tk.n.slice(-1))}</text></g>`;});
   }
   svg+=`</svg>`;
-  window._why=Object.assign(why,{學長:'各組學長：'+((S.tasks.filter(x=>x.s===cur.id&&x.role==='學長').map(x=>x.text).join('；'))||'帶組員')});
+  window._why=why;
   let h=`<div class="mapnow"><b>${toS(T)}</b><span>${esc(cur.title)}</span></div>
    <div class="slider"><button class="ib" data-act="play" aria-label="播放">${ic(U.play?'pause':'play')}</button><input type="range" id="mapR" min="${t0}" max="${t1-5}" step="5" value="${T}"></div>
    <div class="mapbox">${svg}</div>
@@ -838,7 +1240,7 @@ function vPeople(){
     h+=`<div class="sec"><h2>${esc(tm)} <small>${ps.length} 位</small></h2>`;
     for(const p of ps){
       const n=S.tasks.filter(x=>involves(x,p)).length;
-      h+=`<div class="li" data-person="${p.id}"><div class="av" style="background:${TEAM_COLOR[p.team]||'#7A7067'}">${esc((p.name||'？').replace(/[（）]/g,'').slice(-1))}</div><div class="b"><div class="n">${esc(p.name)}</div><div class="d">${esc(p.duty)}｜第一天 ${esc(p.day1)}　第二天 ${esc(p.day2)}${p.note?'｜'+esc(p.note):''}</div></div><div class="d">${n} 項</div></div>`;
+      h+=`<div class="li" data-person="${p.id}"><div class="av" style="background:${p.role?roleColor(p.role):(TEAM_COLOR[p.team]||'#7A7067')}">${esc((p.name||'？').replace(/[（）]/g,'').slice(-1))}</div><div class="b"><div class="n">${esc(p.name)}</div><div class="d">${esc(p.role||'未指定角色')}${p.duty?'・'+esc(p.duty):''}｜${dayKeys().map(k=>dayShort(k)+(p.avail&&p.avail[k]===false?'—':'✓')).join(' ')}${p.note?'｜'+esc(p.note):''}</div></div><div class="d">${n} 項</div></div>`;
     }
     h+=`</div>`;
   }
@@ -846,22 +1248,23 @@ function vPeople(){
   $('#view').innerHTML=h;
 }
 function openPerson(id){
-  const p=S.people.find(x=>x.id===id);
+  const p=S.people.find(x=>x.id===id); const ed=canEdit(), ro=ed?'':' readonly', dis=ed?'':' disabled';
   const ts=S.tasks.filter(x=>involves(x,p)).map(x=>({x,s:sessOf(x.s)})).filter(o=>o.s)
     .sort((a,b)=>(a.s.day-b.s.day)||((taskTime(a.x)??TM[a.s.id].st)-(taskTime(b.x)??TM[b.s.id].st)));
-  let h=`<h2>${esc(p.name)}</h2>
-   <div class="row"><label class="f"><span>名字</span><input data-pf="name" value="${esc(p.name)}"></label><label class="f"><span>組別</span><input data-pf="team" value="${esc(p.team)}"></label></div>
-   <label class="f"><span>執事</span><input data-pf="duty" value="${esc(p.duty)}"></label>
-   <div class="row"><label class="f"><span>第一天</span><select data-pf="day1"><option ${p.day1==='✓'?'selected':''}>✓</option><option ${p.day1==='—'?'selected':''}>—</option></select></label><label class="f"><span>第二天</span><select data-pf="day2"><option ${p.day2==='✓'?'selected':''}>✓</option><option ${p.day2==='—'?'selected':''}>—</option></select></label></div>
-   <label class="f"><span>備註</span><input data-pf="note" value="${esc(p.note)}"></label>
+  const teams=[...new Set(S.people.map(q=>q.team).filter(Boolean))];
+  let h=`<h2>${esc(p.name)}</h2>${ed?'':`<p class="note" style="margin-top:0">${esc(lockMsg())}</p>`}
+   <div class="row"><label class="f"><span>名字</span><input data-pf="name" value="${esc(p.name)}"${ro}></label><label class="f"><span>組別</span><input data-pf="team" list="teamDL" value="${esc(p.team)}"${ro}><datalist id="teamDL">${teams.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label></div>
+   <div class="row"><label class="f"><span>角色（決定看哪些工作）</span><select data-prole${dis}><option value="" ${p.role?'':'selected'}>（沒有指定）</option>${ROLES.map(r=>`<option ${p.role===r?'selected':''}>${esc(r)}</option>`).join('')}</select></label><label class="f"><span>執事</span><input data-pf="duty" value="${esc(p.duty)}"${ro}></label></div>
+   <div class="f"><span>哪幾天在（點一下切換）</span><div class="rch">${dayKeys().map(k=>{const on=!(p.avail&&p.avail[k]===false);return `<button data-act="avail" data-k="${k}" class="${on?'on':''}"${dis}>${dayName(k)} ${on?'✓':'—'}</button>`}).join('')}</div></div>
+   <label class="f"><span>備註</span><input data-pf="note" value="${esc(p.note)}"${ro}></label>
    <h3>個人工作單（${ts.length} 項）</h3>`;
   let lastD=null;
   for(const {x,s} of ts){
-    if(s.day!==lastD){h+=`<div style="font-weight:600;margin:10px 0 4px">第${'一二'[s.day-1]}天</div>`;lastD=s.day}
+    if(s.day!==lastD){h+=`<div style="font-weight:600;margin:10px 0 4px">${dayName(s.day)}</div>`;lastD=s.day}
     const tm=taskTime(x)??TM[s.id].st;
     h+=`<div class="li" style="padding:7px 10px"><div class="d" style="width:42px;flex:none;font-variant-numeric:tabular-nums">${toS(tm)}</div><div class="b"><div class="d">${esc(s.title)}</div><div style="font-size:calc(14px*var(--fs,1));white-space:pre-wrap">${esc(x.text)}</div></div></div>`;
   }
-  h+=`<div class="btns"><button class="btn dan" data-act="delPerson">刪除此人</button><button class="btn pri" data-act="close">完成</button></div>`;
+  h+=`<div class="btns">${ed?'<button class="btn dan" data-act="delPerson">刪除此人</button>':''}<button class="btn pri" data-act="close">完成</button></div>`;
   sheet(h).dataset.pid=id;
 }
 function vGroups(){
@@ -869,7 +1272,7 @@ function vGroups(){
   for(const g of S.groups){
     const cnt=(g.members||'').split(/[、,，\n]+/).filter(Boolean).length;
     h+=`<div class="li" style="display:block" data-gid="${g.id}">
-     <div class="row"><label class="f" style="flex:.6"><span>組別</span><input data-gf="group" value="${esc(g.group)}"></label><label class="f"><span>學長</span><input data-gf="leader" value="${esc(g.leader)}"></label></div>
+     <div class="row"><label class="f" style="flex:.6"><span>組別</span><input data-gf="group" value="${esc(g.group)}"></label><label class="f"><span>帶組</span><input data-gf="leader" value="${esc(g.leader)}"></label></div>
      <label class="f"><span>組員（${cnt} 位，用、分開）</span><textarea data-gf="members" style="min-height:48px">${esc(g.members)}</textarea></label>
      <div class="row"><label class="f"><span>助理監香</span><input data-gf="assistant" value="${esc(g.assistant)}"></label><button class="btn dan" data-act="delGroup" style="flex:none;margin-top:8px">刪除</button></div></div>`;
   }
@@ -878,7 +1281,7 @@ function vGroups(){
 }
 
 /* ---------- materials & media ---------- */
-const sessChips=str=>(str||'').split(',').filter(Boolean).map(id=>{const s=sessOf(id);if(!s)return'';return `<button data-go-sess="${id}">${s.day==1?'一':'二'} ${toS(TM[id].st)} ${esc(s.title.slice(0,6))}</button>`}).join('');
+const sessChips=str=>(str||'').split(',').filter(Boolean).map(id=>{const s=sessOf(id);if(!s)return'';return `<button data-go-sess="${id}">${dayShort(s.day)} ${toS(TM[id].st)} ${esc(s.title.slice(0,6))}</button>`}).join('');
 function vMat(){
   if(U.sub.mat==='文宣教材') return vMedia();
   const cats=['場布','報到','內護','外護','善後',...new Set(S.materials.map(m=>m.category))].filter((c,i,a)=>a.indexOf(c)===i&&S.materials.some(m=>m.category===c));
@@ -907,7 +1310,7 @@ function openEdit(kind,id){
   const L=kind==='mat'?S.materials:S.media; const o=L.find(x=>x.id===id);
   const F=kind==='mat'?[['name','物品'],['category','分類'],['qty','數量'],['owner','負責'],['note','備註']]:[['code','代號'],['name','名稱'],['kind','種類'],['note','備註或連結']];
   let h=`<h2>${esc(o.name||'新項目')}</h2>${F.map(([k,n])=>`<label class="f"><span>${n}</span><input data-ef="${k}" value="${esc(o[k])}"></label>`).join('')}
-   <h3>使用時段（點選加入或移除）</h3><div class="sc" id="pickS">${S.sessions.map(s=>`<button data-ps="${s.id}" style="${(o.sessions||'').split(',').includes(s.id)?'background:var(--ink);color:var(--paper)':''}">${s.day==1?'一':'二'} ${toS(TM[s.id].st)} ${esc(s.title.slice(0,8))}</button>`).join('')}</div>
+   <h3>使用時段（點選加入或移除）</h3><div class="sc" id="pickS">${S.sessions.map(s=>`<button data-ps="${s.id}" style="${(o.sessions||'').split(',').includes(s.id)?'background:var(--ink);color:var(--paper)':''}">${dayShort(s.day)} ${toS(TM[s.id].st)} ${esc(s.title.slice(0,8))}</button>`).join('')}</div>
    <div class="btns"><button class="btn dan" data-act="delItem">刪除</button><button class="btn pri" data-act="close">完成</button></div>`;
   const m=sheet(h); m.dataset.ek=kind; m.dataset.eid=id;
 }
@@ -926,11 +1329,56 @@ function vIss(){
   $('#view').innerHTML=h;
 }
 
+/* ---------- meetings ---------- */
+const MKINDS=['會前會','檢討會','會後會','其他'];
+function openItems(){return (S.meetings||[]).reduce((n,m)=>n+m.items.filter(i=>i.status!=='已決定').length,0)}
+function vMeet(){
+  const ed=canEdit(); let h=ed?'':`<p class="note" style="margin-top:0">${esc(lockMsg())}</p>`;
+  if(!HIDE.help) h+=`<p class="note" style="margin-top:0">會前會、檢討會、會後會都記在這裡。每個議題討論後寫下決定；決定可以直接套用到流程。</p>`;
+  const L=(S.meetings||[]).slice().reverse();
+  for(const m of L){ const nO=m.items.filter(i=>i.status!=='已決定').length, nD=m.items.length-nO;
+    h+=`<button class="mt" data-meet="${esc(m.id)}"><div><span class="k">${esc(m.kind)}</span><span class="t">${esc(m.title||'未命名會議')}</span></div><div class="d">${m.date?esc(m.date.slice(5).replace('-','/'))+'・':''}${nO?`待討論 ${nO}・`:''}已決定 ${nD}</div></button>` }
+  if(!L.length) h+='<p class="note">還沒有會議記錄。</p>';
+  if(ed) h+=`<h3>開一個新會議</h3><div class="btns" style="flex-wrap:wrap;margin-top:0">${MKINDS.map(k=>`<button class="btn" data-act="mtNew" data-k="${k}">＋ ${k}</button>`).join('')}</div>`;
+  $('#view').innerHTML=h;
+}
+function itemBox(i,ed){ const ro=ed?'':' readonly', dok=i.status==='已決定';
+  return `<div class="mi${dok?' ok':''}" data-miid="${esc(i.id)}"><div class="row" style="align-items:center;margin-bottom:6px"><input data-if="topic" value="${esc(i.topic)}" placeholder="議題"${ro} style="flex:1;min-width:0;border:1px solid var(--line2);border-radius:8px;padding:6px 8px;font-size:calc(15px*var(--fs,1));font-weight:600"><button class="pill ${dok?'s2':'s0'}" ${ed?'data-act="miTog"':''} style="flex:none">${dok?'已決定':'待討論'}</button></div>
+   <label class="f"><span>說明</span><textarea data-if="text" style="min-height:40px"${ro}>${esc(i.text)}</textarea></label>
+   <label class="f"><span>決定</span><textarea data-if="decision" placeholder="討論後的決定"${ro}>${esc(i.decision)}</textarea></label>
+   ${i.applied?`<div class="ap">已套用到流程：${esc(i.applied)}</div>`:''}
+   ${ed?`<div class="btns" style="margin-top:4px">${dok&&i.decision?'<button class="btn" data-act="miApply">套用到流程</button>':''}<button class="btn" data-act="miDel" style="color:#A33">刪除議題</button></div>${dok&&i.decision?'<div class="wait">「套用到流程」要不要留，待你確認</div>':''}`:''}</div>`;
+}
+function openMeet(id){
+  const M=S.meetings.find(x=>x.id===id); if(!M) return; const ed=canEdit(), ro=ed?'':' readonly', dis=ed?'':' disabled';
+  let h=`<h2>${esc(M.title||'會議')}</h2>${ed?'':`<p class="note" style="margin-top:0">${esc(lockMsg())}</p>`}
+   <div class="row"><label class="f"><span>種類</span><select data-mf="kind"${dis}>${MKINDS.map(k=>`<option ${M.kind===k?'selected':''}>${k}</option>`).join('')}</select></label><label class="f"><span>日期</span><input type="date" data-mf="date" value="${esc(M.date)}"${ro}></label></div>
+   <label class="f"><span>會議名稱</span><input data-mf="title" value="${esc(M.title)}"${ro}></label>
+   <label class="f"><span>出席</span><input data-mf="attend" value="${esc(M.attend)}" placeholder="例：法師甲、籌辦甲、總內護"${ro}></label>
+   <label class="f"><span>會議紀錄</span><textarea data-mf="notes"${ro}>${esc(M.notes)}</textarea></label>
+   <h3>議題（${M.items.length}）</h3>${M.items.map(i=>itemBox(i,ed)).join('')||'<p class="note">還沒有議題。</p>'}
+   ${ed?'<button class="add" data-act="miAdd">＋ 加議題</button>':''}
+   <div class="btns">${ed?'<button class="btn dan" data-act="mtDel">刪除會議</button>':''}<button class="btn pri" data-act="close">完成</button></div>`;
+  const m=sheet(h); m.dataset.mtid=id;
+}
+function openApply(mtid,iid){
+  const M=S.meetings.find(x=>x.id===mtid), it=M&&M.items.find(x=>x.id===iid); if(!it) return;
+  const opts=dayKeys().map(k=>`<optgroup label="${dayName(k)}">${daySessions(k).map(s=>`<option value="${s.id}">${toS(TM[s.id].st)} ${esc(s.title)}</option>`).join('')}</optgroup>`).join('');
+  const h=`<h2>套用到流程</h2><p style="white-space:pre-wrap;margin-top:0"><b>決定：</b>${esc(it.decision)}</p><p class="wait">這個功能要不要留，待你確認</p>
+   <label class="f"><span>哪個時段</span><select id="apS">${opts}</select></label>
+   <label class="f"><span>怎麼套用</span><select id="apW"><option value="task">加一條工作給某個角色</option><option value="outline">加到內容大綱</option><option value="min">改這個時段的分鐘數</option></select></label>
+   <label class="f" data-for="task"><span>角色</span><select id="apR">${ROLES.map(r=>`<option>${esc(r)}</option>`).join('')}</select></label>
+   <label class="f" data-for="task outline"><span>內容</span><textarea id="apT">${esc(it.decision)}</textarea></label>
+   <label class="f" data-for="min" hidden><span>改成幾分鐘</span><input id="apM" type="number" inputmode="numeric" placeholder="例：30"></label>
+   <div class="btns"><button class="btn pri" data-act="apOk">套用</button><button class="btn" data-act="apBack">回到會議</button></div>`;
+  const m=sheet(h); m.dataset.mtid=mtid; m.dataset.iid=iid;
+}
+
 /* ---------- menu, export, print ---------- */
 function openView(){
   const big=(v,n)=>`<button class="btn${Math.abs(FS-v)<.01?' pri':''}" data-act="fs" data-v="${v}" style="flex:1;min-width:0;padding:8px 0;font-size:${Math.round(13*v)}px;line-height:1.2">字</button>`;
   const tg=([k,n])=>`<button class="it" data-act="hide" data-v="${k}" style="justify-content:space-between"><span>${n}</span><span style="flex:none;padding:3px 10px;border-radius:99px;font-size:calc(13px*var(--fs,1));${HIDE[k]?'background:var(--accent-l);color:var(--accent)':'background:var(--wood-l);color:var(--ink2)'}">${HIDE[k]?'隱藏':'顯示'}</span></button>`;
-  const ed=`<h2>修改</h2><div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn${RO?' pri':''}" ${RO?'':'data-act="edit"'} style="flex:1">只看</button><button class="btn${RO?'':' pri'}" ${RO?'data-act="edit"':''} style="flex:1">可以修改</button></div>`;
+  const ed=SUP()?`<h2>修改</h2><p class="note" style="margin-top:0">${U.side==='單位'?'支援單位':'活動支援'}只能看。要修改，請回首頁（左上角的小房子）從「活動籌辦」進入。</p>`:`<h2>修改</h2><div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn${RO?' pri':''}" ${RO?'':'data-act="edit"'} style="flex:1">只看</button><button class="btn${RO?'':' pri'}" ${RO?'data-act="edit"':''} style="flex:1">可以修改</button></div>`;
   sheet(`${ed}<h2>字的大小</h2><div style="display:flex;gap:6px;align-items:flex-end;margin-bottom:6px">${FS_OPTS.map(([v,n])=>big(v,n)).join('')}</div>
    <p class="note" style="margin-top:0">從左到右越來越大，按了馬上換。</p>
    <h2 style="margin-top:14px">要顯示的內容</h2><div class="menu">${HIDE_OPTS.map(tg).join('')}</div><p class="note" style="text-align:center">版本 ${APP_VER}</p>
@@ -939,19 +1387,12 @@ function openView(){
 }
 function openMenu(){
   const it=(a,i,n)=>`<button class="it" data-act="${a}">${ic(i)}<span>${n}</span></button>`;
-  sheet(`<h2>選單</h2><div class="menu">${it('view','gear','字的大小與要顯示的內容')}${it('share','dl','把目前流程傳給 Claude（複製文字）')}${it('notices','bell','臨時佈告：發佈、複製到 LINE')}<a class="it" href="reference/">${ic('flow')}<span>參考版（12/12 正式使用的版本）</span></a>${it('events','flow','活動清單：切換或開新活動')}${it('howto','help','下次辦類似活動怎麼做')}${it('event','gear','活動名稱、日期、每天開始時間')}${it('print','print','列印：法師版／學長版／內護／外護／張貼版')}${it('xlsx','dl','匯出 Excel（八個分頁）')}${it('impx','ul','從 Excel 匯入')}${it('json','dl','備份整份資料（.json）')}${it('impj','ul','從備份還原')}${window.Remote?it('sync','cloud','共用資料：登入、多人同步'):''}${SEEDS[EL.cur]?it('reset','reset','重設為原始課表'):''}</div>
+  sheet(`<h2>選單</h2><div class="menu">${U.side?it('goHome','home','回首頁'):''}${it('view','gear','字的大小與要顯示的內容')}${it('share','dl','把目前流程傳給 Claude（複製文字）')}${it('notices','bell','臨時佈告：發佈、複製到 LINE')}<a class="it" href="reference/">${ic('flow')}<span>參考版（12/12 正式使用的版本）</span></a>${it('side','users','入口與頁籤：活動籌辦／活動支援／支援單位')}${it('events','flow','活動清單：切換或開新活動')}${it('manual','book','使用手冊')}${SUP()?'':it('event','gear','活動定義：天數、時段、角色、名單誰能看、支援單位')}${it('print','print','列印：每個角色一版，加張貼版')}${it('xlsx','dl','匯出 Excel')}${SUP()?'':it('impx','ul','從 Excel 匯入')}${it('json','dl','備份整份資料（.json）')}${SUP()?'':it('impj','ul','從備份還原')}${window.Remote?it('sync','cloud','共用資料：登入、多人同步'):''}${SEEDS[EL.cur]&&!SUP()?it('reset','reset','重設為原始課表'):''}</div>
    <p class="note">${canSave?'修改會自動存在這支手機上。':'這個環境不能自動儲存，請記得備份。'}</p><input type="file" id="fileIn" accept=".xlsx,.json" hidden>`);
 }
-function openEvent(){
-  const e=S.event;
-  let h=`<h2>活動設定</h2><label class="f"><span>活動名稱</span><input data-vf="name" value="${esc(e.name)}"></label><label class="f"><span>地點</span><input data-vf="place" value="${esc(e.place)}"></label>`;
-  for(const [d,v] of Object.entries(e.days)) h+=`<div class="row"><label class="f"><span>第${d}天日期</span><input type="date" data-vd="${d}" data-k="date" value="${esc(v.date)}"></label><label class="f"><span>開始時間</span><input type="time" data-vd="${d}" data-k="start" value="${esc(v.start)}"></label></div>`;
-  h+=`<div class="btns"><button class="btn pri" data-act="close">完成</button></div>`;
-  sheet(h);
-}
 function openPrint(){
-  const it=(v,n)=>`<button class="it" data-pr="${v}"><span>${n}</span></button>`;
-  sheet(`<h2>列印哪一版？</h2><div class="menu">${it('法師','法師版（內容大綱＋物資）')}${it('學長','學長版')}${it('內護','內護分工表（總內護、副總、音控、拍照）')}${it('外護','外護工作時程')}${it('張貼','張貼版（給學員看）')}${it('全部','全部五版一起')}</div><p class="note">在 iPhone 會跳出列印畫面，可選「儲存為 PDF」或用兩指放大預覽後分享。</p>`);
+  const it=(v,n)=>`<button class="it" data-pr="${esc(v)}"><span>${esc(n)}</span></button>`;
+  sheet(`<h2>列印哪一版？</h2><div class="menu">${ROLES.map(r=>it(r,r==='法師'?'法師版（內容大綱＋物資＋法師工作）':r+'版')).join('')}${it('張貼','張貼版（給學員看）')}${it('全部','全部一起')}</div><p class="note">在 iPhone 會跳出列印畫面，可選「儲存為 PDF」或用兩指放大預覽後分享。</p>`);
 }
 function buildPrint(v){
   recalc(); const days=Object.keys(S.event.days); let h='';
@@ -959,9 +1400,9 @@ function buildPrint(v){
     let o=`<div class="pg"><h1>${esc(S.event.name)}｜${ver==='張貼'?'課程表':ver+'版'}</h1>`;
     for(const d of days){
       const list=daySessions(d).filter(s=>ver!=='張貼'||s.aud==='全體');
-      o+=`<h2>第${'一二三'[d-1]}天 ${esc(S.event.days[d].date||'')}</h2>`;
+      o+=`<h2>${dayName(d)} ${esc(S.event.days[d].date||'')}</h2>`;
       if(ver==='張貼'){o+=`<table class="poster">${list.map(s=>`<tr><td style="width:28%">${toS(TM[s.id].st)}–${toS(TM[s.id].en)}</td><td>${esc(s.title)}</td></tr>`).join('')}</table>`;continue}
-      const cols= ver==='法師'?['內容大綱','物資']: ver==='內護'?['總內護','副總內護','音控','拍照報導']: [ver];
+      const cols= ver==='法師'?['內容大綱','物資','法師']: [ver];
       o+=`<table><tr><th style="width:11%">時間</th><th style="width:17%">單元</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>`;
       for(const s of list){
         const cell=c=> c==='內容大綱'?esc(s.outline): c==='物資'?esc(s.mat): esc(S.tasks.filter(x=>x.s===s.id&&x.role===c).map(x=>(taskTime(x)!=null?toS(taskTime(x))+' ':'')+x.text).join('\n'));
@@ -971,7 +1412,7 @@ function buildPrint(v){
     }
     return o+`</div>`;
   };
-  h= v==='全部'? ['法師','學長','內護','外護','張貼'].map(one).join('') : one(v);
+  h= v==='全部'? [...ROLES,'張貼'].map(one).join('') : one(v);
   if(window.top===window.self){$('#print').innerHTML=h; setTimeout(()=>print(),200)}
   else{const css=[...document.querySelectorAll('style')][0].textContent.match(/@media print\{([\s\S]*)\}\s*@media \(orient/);
     const doc=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.event.name)} 列印</title><style>:root{--serif:"Songti TC","Noto Serif TC",serif;--sans:-apple-system,"PingFang TC",sans-serif}body{font-family:var(--sans);margin:16px}${css?css[1].replace(/#print/g,'body').replace(/body\{background:#fff\}/,''):''} body h1{font-family:var(--serif)} table{border-collapse:collapse;width:100%} td,th{border:.5pt solid #999;padding:3pt 4pt;vertical-align:top;white-space:pre-wrap;font-size:calc(12px*var(--fs,1))}</style></head><body>${h}</body></html>`;
@@ -982,10 +1423,10 @@ function openEvents(){
   for(const e of EL.list) h+=`<div class="li"><div class="b"><div class="n">${esc(e.name)}</div><div class="d">${e.id===EL.cur?'目前開著':''}</div></div>${e.id===EL.cur?'':`<button class="btn" data-sw="${e.id}">打開</button>`}</div>`;
   const d=S.event.days;
   h+=`<h3>用目前這份當範本，開一個新活動</h3>
-   <p class="note" style="margin-top:0">會複製流程、各角色工作、物資、文宣和組別格式；完成勾選、物資和文宣狀態會歸零，待確認清單清空。原來的活動不會被改到。</p>
+   <p class="note" style="margin-top:0">會複製流程、各角色工作、物資、文宣和組別格式；完成勾選、物資和文宣狀態會歸零，會議記錄、狀況紀錄、佈告清空。原來的活動不會被改到。</p>
    <label class="f"><span>新活動名稱</span><input id="nName" value="${esc(S.event.name)}（新）"></label>
    <label class="f"><span>地點</span><input id="nPlace" value="${esc(S.event.place||'')}"></label>
-   ${Object.keys(d).map(k=>`<div class="row"><label class="f"><span>第${k}天日期</span><input type="date" id="nDate${k}" value=""></label><label class="f"><span>開始時間</span><input type="time" id="nStart${k}" value="${esc(d[k].start)}"></label></div>`).join('')}
+   ${Object.keys(d).map(k=>`<div class="row"><label class="f"><span>${dayName(k)}日期</span><input type="date" id="nDate${k}" value=""></label><label class="f"><span>開始時間</span><input type="time" id="nStart${k}" value="${esc(d[k].start)}"></label></div>`).join('')}
    <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="nKeep" checked style="width:auto"><span style="margin:0">保留人員名單（同一批義工時勾著）</span></label>
    <div class="btns"><button class="btn pri" data-act="newEv">開新活動</button><button class="btn" data-act="close">取消</button></div>`;
   sheet(h);
@@ -997,24 +1438,56 @@ function newEventFrom(m){
   N.sessions.forEach(s=>{s.orig=toS(TM[s.id].st)});
   N.tasks.forEach(t=>t.done=false);
   N.materials.forEach(x=>x.status='待清點'); N.media.forEach(x=>x.status='待確認');
-  N.issues=[]; N.groups.forEach(g=>{g.members='';g.leader='';g.assistant=''});
+  N.issues=[]; N.meetings=[]; N.logs=[]; N.notices=[]; delete N.announced; N.groups.forEach(g=>{g.members='';g.leader='';g.assistant=''});
   if(!m.querySelector('#nKeep').checked){N.people.forEach(p=>{p.name='（待填）'+(p.duty||p.team)});N.tasks.forEach(t=>t.people='')}
   N.from=S.event.name;
   const id=uid('E'); EL.list.push({id,name:N.event.name}); lsSet(EKEY(id),JSON.stringify(N)); switchTo(id);
   toast('已開新活動：'+N.event.name);
 }
-function openHowto(){
-  sheet(`<h2>下次辦類似活動</h2>
-  <div style="font-size:calc(15px*var(--fs,1));line-height:1.75">
-  <p><b>1. 從這次複製</b>　選單 → 活動清單 → 「用目前這份當範本」，填新名稱、日期，按「開新活動」。這次的資料原封不動留著。</p>
-  <p><b>2. 調流程</b>　在「流程」按住卡片右上的點點拖順序，拉卡片底邊改長短，後面時間自動順延。點卡片可改名稱、大綱、各角色工作；要固定時間的（如午齋）填「鎖定開始時間」。</p>
-  <p><b>3. 換人、點物資</b>　「人員」改名字和執事；「分組」填組員；「物資」逐項按狀態「待清點 → 已備妥 → 已歸位」。</p>
-  <p><b>4. 開會討論</b>　有疑問的寫進「待確認」，討論完填決定、按「已決定」。改錯了按左上角的復原。</p>
-  <p><b>5. 交出去</b>　選單 → 列印（法師、學長、內護、外護、張貼五版），或匯出 Excel。</p>
-  <p><b>也可以用 Excel 改</b>　匯出 Excel → 在電腦上改「主流程」「工作項目」等分頁（欄位名稱別改）→ 選單「從 Excel 匯入」。</p>
-  <p class="note">目前資料只存在這支手機的瀏覽器裡；換手機或清除瀏覽紀錄前，請先「備份整份資料」。之後設定好 Firebase，大家就能同時看同一份。</p></div>
-  <div class="btns"><button class="btn pri" data-act="close">知道了</button></div>`);
+function openManual(open){
+  const cur=open||(U.side==='支援'?'sup':U.side==='單位'?'unit':U.side==='籌辦'?'org':'home');
+  const sec=(k,t,b)=>`<details ${cur===k?'open':''}><summary>${t}</summary>${b}</details>`;
+  let h=`<h2 style="margin-bottom:2px">使用手冊</h2><p class="note" style="margin-top:0">${esc(TOOL_NAME)}・${esc(TOOL_SUB)}</p><div class="man">`;
+  h+=sec('home','首頁與入口',`<ul>
+   <li>打開工具會回到你上次的入口。左上角<b>小房子</b>回首頁，旁邊的<b>書</b>就是這本手冊。</li>
+   <li>首頁有三個入口：<b>活動籌辦</b>（規劃活動）、<b>活動支援</b>（當天工作人員，點自己的角色）、<b>支援單位</b>（香積、交通、場佈等）。</li>
+   <li>右上<b>「字」</b>調字的大小、隱藏不想看的內容；旁邊是選單。</li>
+   <li>下方頁籤可以自己選：選單 → 入口與頁籤。</li></ul>`);
+  h+=sec('org','活動籌辦',`<ul>
+   <li><b>先定義活動</b>：「定義」頁填名稱、地點、籌辦人、天數和每天開始時間、角色、名單誰能看、支援單位。只有一天的活動就只留一天。</li>
+   <li><b>角色</b>：勾「要登入」的角色，當天才能發佈告、記狀況、微調時間。</li>
+   <li><b>名單誰能看</b>：分組名單和報到名單，每個角色可以設「看不到／只看人數／只看自己這組／看全部」，也可以設誰能勾報到。</li>
+   <li><b>流程</b>：先按「字」選「可以修改」。按住卡片右上的點點拖順序，拉卡片底邊改長短，後面時間自動順延。點卡片改名稱、大綱和各角色的工作；要固定時間的（如午齋）填「鎖定開始時間」。手機橫放看各角色並排。</li>
+   <li><b>人員、素材</b>：人員和分組、物資狀態（待清點→已備妥→已歸位）、文宣教材。</li>
+   <li><b>會議</b>：會前會、檢討會、會後會。每個議題寫下決定，按「已決定」，可以「套用到流程」。</li>
+   <li>改錯了按上方的復原箭頭。</li></ul>`);
+  h+=sec('sup','活動支援（當天）',`<ul>
+   <li><b>今天</b>：每個時段一張大字卡，現在的時段會標出來。點進去看細項工作，你自己的工作在最上面。</li>
+   <li><b>我的</b>：只列你這個角色的工作。</li>
+   <li><b>報到、分組</b>：看得到多少由籌辦設定。可以勾報到的角色，點名字就打勾並記下時間，再點一次取消。</li>
+   <li><b>狀況</b>：記下特殊狀況。健康或私人的事請勾「只有籌辦、總內護、法師看得到」。</li>
+   <li><b>要登入的角色</b>（如總內護）：可以發臨時佈告並複製到 LINE；時段卡裡可以前後微調 5 分鐘；時間有變動時，上方會出現提醒條，按「發佈成佈告」通知大家。</li>
+   <li>活動支援不能改流程。</li></ul>`);
+  h+=sec('unit','支援單位',`<ul>
+   <li>看報名學員、已報到、工作人員和總人數，還有籌辦寫給你們的話、今天流程和臨時佈告。</li>
+   <li>不用登入，只能看。</li></ul>`);
+  h+=sec('login','登入與共用資料',`<ul>
+   <li>大部分人不用登入，打開就看到大家共用的資料。</li>
+   <li>要輸入資料的人（籌辦、報到、總護等）：在首頁最下面按「用 Google 登入」，登入後回到首頁，再選入口。</li>
+   <li>帳號要在管理名單裡才能修改。管理者在選單 →「共用資料」加人。</li>
+   <li>沒網路時看的是這支手機上最後一份資料。</li></ul>`);
+  h+=sec('next','下次辦類似活動',`<ul>
+   <li>選單 → 活動清單 →「用目前這份當範本」，填新名稱、日期，按「開新活動」。這次的資料原封不動留著。</li>
+   <li>到「定義」改天數、角色和名單權限，再到「流程」調時段。</li>
+   <li>也可以匯出 Excel，在電腦上改「主流程」「工作項目」等分頁（欄位名稱別改），再「從 Excel 匯入」。</li>
+   <li>交出去：選單 → 列印（每個角色一版，加張貼版），或匯出 Excel。</li></ul>`);
+  h+=sec('save','存檔與備份',`<ul>
+   <li>主畫面圖示和 Safari 的資料分開存，請固定用同一個方式打開。</li>
+   <li>換手機或清除 Safari 網站資料前，先在選單「備份整份資料」。</li></ul>`);
+  h+=`</div><div class="btns"><button class="btn pri" data-act="close">知道了</button></div>`;
+  sheet(h);
 }
+const openHowto=()=>openManual('next');
 /* xlsx writer (stored zip) */
 const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
@@ -1030,15 +1503,20 @@ function zip(files){
   const cs=cen.reduce((a,b)=>a+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
+const fmtD=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
 const SHEETS=()=>[
  ['主流程',['編號','天','開始','結束','分鐘','單元','類型','對象','內容大綱','物資教材','鎖定開始','原始開始','備註'],S.sessions.map(s=>[s.id,s.day,toS(TM[s.id].st),toS(TM[s.id].en),s.min,s.title,KINDS[s.kind]||s.kind,s.aud,s.outline,s.mat,s.pin||'',s.orig||'',s.note||''])],
  ['工作項目',['編號','時段編號','角色','負責人','開始後分鐘','時間點','工作內容','完成'],S.tasks.map(t=>[t.id,t.s,t.role,t.people,t.off??'',taskTime(t)!=null?toS(taskTime(t)):'',t.text,t.done?'✓':''])],
- ['人員',['編號','名字','組別','執事','第一天','第二天','備註'],S.people.map(p=>[p.id,p.name,p.team,p.duty,p.day1,p.day2,p.note])],
+ ['人員',['編號','名字','組別','角色','執事',...dayKeys().map(dayName),'備註'],S.people.map(p=>[p.id,p.name,p.team,p.role||'',p.duty,...dayKeys().map(k=>p.avail&&p.avail[k]===false?'—':'✓'),p.note])],
+ ['角色',['角色','顏色','要登入','分組名單','報到名單','可勾報到'],S.def.roles.map(r=>[r.name,r.color,r.login?'✓':'',(PERM_OPTS.find(o=>o[0]===permOf('groups',r.name))||PERM_OPTS[0])[1],(PERM_OPTS.find(o=>o[0]===permOf('roster',r.name))||PERM_OPTS[0])[1],permOf('checkin',r.name)?'✓':''])],
  ['物資',['編號','物品','分類','數量','負責','使用時段','狀態','備註'],S.materials.map(m=>[m.id,m.name,m.category,m.qty,m.owner,m.sessions,m.status,m.note])],
  ['文宣教材',['編號','代號','名稱','種類','使用時段','狀態','備註'],S.media.map(m=>[m.id,m.code,m.name,m.kind,m.sessions,m.status,m.note])],
- ['分組',['編號','組別','學長','助理監香','組員'],S.groups.map(g=>[g.id,g.group,g.leader,g.assistant,g.members])],
- ['待確認',['編號','輕重','主題','說明','出處','狀態','決定'],S.issues.map(x=>[x.id,x.level,x.topic,x.text,x.where,x.status,x.decision])],
- ['活動',['名稱','地點','第一天日期','第一天開始','第二天日期','第二天開始'],[[S.event.name,S.event.place,S.event.days[1]?.date,S.event.days[1]?.start,S.event.days[2]?.date,S.event.days[2]?.start]]]
+ ['分組',['編號','組別','帶組','助理監香','組員'],S.groups.map(g=>[g.id,g.group,g.leader,g.assistant,g.members])],
+ ['會議',['編號','種類','日期','會議名稱','出席','會議紀錄'],(S.meetings||[]).map(m=>[m.id,m.kind,m.date,m.title,m.attend,m.notes])],
+ ['會議議題',['會議編號','編號','議題','說明','狀態','決定','已套用'],(S.meetings||[]).flatMap(m=>m.items.map(i=>[m.id,i.id,i.topic,i.text,i.status,i.decision,i.applied]))],
+ ['支援單位',['編號','單位','要告訴他們的事'],(S.def.units||[]).map(u=>[u.id,u.name,u.note])],
+ ['狀況紀錄',['編號','時間','記錄人','誰','狀況','私人','已處理'],(S.logs||[]).filter(x=>!x.priv||seePriv()).map(x=>[x.id,fmtD(x.at),x.by,x.who,x.text,x.priv?'✓':'',x.done?'✓':''])],
+ ['活動',['名稱','地點','籌辦人',...dayKeys().flatMap(k=>[dayName(k)+'日期',dayName(k)+'開始'])],[[S.event.name,S.event.place,S.def.organizer||'',...dayKeys().flatMap(k=>[S.event.days[k].date||'',S.event.days[k].start||''])]]]
 ];
 function exportXlsx(){recalc(); const sh=SHEETS(); if((S.roster||[]).length) sh.push(['報到',['組別','姓名','報到','報到時間','備註'],S.roster.map(p=>[p.group,p.name,p.in?'✓':'',p.in?fmtT(p.in):'',p.note])]); exportXlsxWith(sh,`${S.event.name}_活動資料.xlsx`)}
 function exportXlsxWith(sh,fname){
@@ -1103,20 +1581,43 @@ async function importXlsx(buf){
   N.sessions=ms.map(r=>({id:r['編號']||uid('S'),day:+r['天']||1,title:r['單元'],min:+r['分鐘']||15,kind:kindR[r['類型']]||r['類型']||'talk',aud:r['對象']||'全體',outline:r['內容大綱']||'',mat:r['物資教材']||'',pin:fx(r['鎖定開始'])||null,orig:fx(r['原始開始'])||fx(r['開始']),note:r['備註']||''}));
   for(const d of Object.keys(N.event.days)){const f=N.sessions.find(s=>s.day==d);const r=ms.find(x=>(+x['天']||1)==d);if(f&&r) N.event.days[d].start=fx(r['開始'])}
   const tk=obj('工作項目'); if(tk) N.tasks=tk.map(r=>({id:r['編號']||uid('T'),s:r['時段編號'],role:r['角色'],people:r['負責人'],off:r['開始後分鐘']===''?null:+r['開始後分鐘'],text:r['工作內容'],done:!!r['完成']}));
-  const pe=obj('人員'); if(pe) N.people=pe.map(r=>({id:r['編號']||uid('P'),name:r['名字'],team:r['組別'],duty:r['執事'],day1:r['第一天']||'✓',day2:r['第二天']||'✓',note:r['備註']}));
+  const ev=obj('活動'); const ev0=ev&&ev[0];
+  if(ev0){const ks=Object.keys(ev0).map(k=>k.match(/^第(.+)天日期$/)).filter(Boolean).map(x=>{const i='一二三四五六七八九十'.indexOf(x[1]);return i>=0?String(i+1):x[1]});
+    if(ks.length){const nd={};ks.forEach(k=>{const n=dayName(k);nd[k]={date:fx(ev0[n+'日期']),start:fx(ev0[n+'開始'])||(N.event.days[k]||{}).start||'08:30'}});N.event.days=nd}}
+  const pe=obj('人員'); if(pe) N.people=pe.map(r=>({id:r['編號']||uid('P'),name:r['名字'],team:r['組別'],role:r['角色']!==undefined?r['角色']:undefined,duty:r['執事'],avail:Object.fromEntries(Object.keys(N.event.days).map(k=>[k,(r[dayName(k)]??'✓')!=='—'])),note:r['備註']}));
+  const ro=obj('角色'); if(ro&&ro.length){const back=Object.fromEntries(PERM_OPTS.map(([k,n])=>[n,k]));N.def=N.def||JSON.parse(JSON.stringify(S.def));N.def.roles=ro.map((r,i)=>({name:String(r['角色']).trim(),color:r['顏色']||ROLE_PAL[i%ROLE_PAL.length],login:!!r['要登入']})).filter(r=>r.name);
+    N.def.perm={groups:{},roster:{},checkin:{}};ro.forEach(r=>{const n=String(r['角色']).trim();N.def.perm.groups[n]=back[r['分組名單']]||'none';N.def.perm.roster[n]=back[r['報到名單']]||'none';N.def.perm.checkin[n]=!!r['可勾報到']})}
+  if(ev0&&ev0['籌辦人']!==undefined){N.def=N.def||JSON.parse(JSON.stringify(S.def));N.def.organizer=ev0['籌辦人']}
   const ma=obj('物資'); if(ma) N.materials=ma.map(r=>({id:r['編號']||uid('M'),name:r['物品'],category:r['分類'],qty:r['數量'],owner:r['負責'],sessions:r['使用時段'],status:r['狀態']||'待清點',note:r['備註']}));
   const me=obj('文宣教材'); if(me) N.media=me.map(r=>({id:r['編號']||uid('W'),code:r['代號'],name:r['名稱'],kind:r['種類'],sessions:r['使用時段'],status:r['狀態']||'待確認',note:r['備註']}));
-  const gr=obj('分組'); if(gr) N.groups=gr.map(r=>({id:r['編號']||uid('G'),group:r['組別'],leader:r['學長'],assistant:r['助理監香'],members:r['組員']}));
+  const gr=obj('分組'); if(gr) N.groups=gr.map(r=>({id:r['編號']||uid('G'),group:r['組別'],leader:r['帶組']??r['學長'],assistant:r['助理監香'],members:r['組員']}));
   const is=obj('待確認'); if(is) N.issues=is.map(r=>({id:r['編號']||uid('Q'),level:r['輕重']||'一般',topic:r['主題'],text:r['說明'],where:r['出處'],status:r['狀態']||'待確認',decision:r['決定']}));
-  const ev=obj('活動'); if(ev&&ev[0]){N.event.name=ev[0]['名稱']||N.event.name;N.event.place=ev[0]['地點']||N.event.place}
+  const mt=obj('會議'), mi=obj('會議議題');
+  if(mt) N.meetings=mt.map(r=>({id:String(r['編號']||uid('MT')),kind:r['種類']||'其他',date:r['日期']||'',title:r['會議名稱']||'',attend:r['出席']||'',notes:r['會議紀錄']||'',
+    items:(mi||[]).filter(x=>String(x['會議編號'])===String(r['編號'])).map(x=>({id:String(x['編號']||uid('I')),topic:x['議題']||'',text:x['說明']||'',status:x['狀態']==='已決定'?'已決定':'待討論',decision:x['決定']||'',applied:x['已套用']||''}))}));
+  else if(is) delete N.meetings;
+  const un=obj('支援單位'); if(un){N.def=N.def||JSON.parse(JSON.stringify(S.def));N.def.units=un.map(r=>({id:String(r['編號']||uid('U')),name:r['單位']||'',note:r['要告訴他們的事']||''})).filter(u=>u.name)}
+  const lg=obj('狀況紀錄'); if(lg) N.logs=lg.map(r=>({id:String(r['編號']||uid('L')),at:Date.parse(String(r['時間']).replace(' ','T'))||Date.now(),by:r['記錄人']||'',who:r['誰']||'',text:r['狀況']||'',priv:!!r['私人'],done:!!r['已處理']}));
+  if(ev0){N.event.name=ev0['名稱']||N.event.name;N.event.place=ev0['地點']||N.event.place}
   return N;
 }
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-tab],[data-day],[data-role],[data-subv],[data-act],[data-open],[data-person],[data-go-sess],[data-go-mat],[data-go-med],[data-who],[data-pr],[data-ps],[data-st],[data-sw],[data-chk]');
+  const b=e.target.closest('[data-tab],[data-day],[data-role],[data-subv],[data-act],[data-open],[data-person],[data-go-sess],[data-go-mat],[data-go-med],[data-who],[data-pr],[data-ps],[data-st],[data-sw],[data-chk],[data-side],[data-hpick],[data-myg],[data-tk],[data-tu],[data-td],[data-meet]');
   if(!b) return;
-  if(b.dataset.chk){const p=(S.roster||[]).find(x=>x.id===b.dataset.chk); if(!p)return; if(RO){toast('要勾報到，請按右上「字」打開「可以修改」');return} const was=p.in; mut(()=>{p.in=was?null:Date.now()}); toast(was?`已取消 ${p.name} 的報到`:`${p.name} 已報到`); return}
+  if(b.dataset.chk){const p=(S.roster||[]).find(x=>x.id===b.dataset.chk); if(!p)return; const sup=U.side==='支援';
+    if(sup?!permOf('checkin',U.myRole):RO){toast(sup?'你的角色不能勾報到':'要勾報到，請按右上「字」打開「可以修改」');return}
+    if(window.Remote&&Remote.blocks()){toast(Remote.blockMsg);return}
+    const was=p.in; snap(); p.in=was?null:Date.now(); save(); render(); toast(was?`已取消 ${p.name} 的報到`:`${p.name} 已報到`); return}
+  if(b.dataset.side){setSide(b.dataset.side,b.dataset.r,b.dataset.u); document.querySelectorAll('.mask').forEach(x=>x.remove()); scrollTo(0,0); render();
+    toast(U.side==='支援'?`已進入活動支援・${U.myRole}`:U.side==='單位'?`已進入支援單位・${((S.def.units||[]).find(u=>u.id===U.myUnit)||{}).name||''}`:'已進入活動籌辦'); return}
+  if(b.dataset.hpick){U.hpick=U.hpick===b.dataset.hpick?null:b.dataset.hpick;render();return}
+  if(b.dataset.myg){U.myGroup=b.dataset.myg; lsSet(NS+':mygroup',U.myGroup); const inS=!!b.closest('.mask'); document.querySelectorAll('.mask').forEach(x=>x.remove()); render(); if(inS)openSide(); return}
+  if(b.dataset.tk||b.dataset.tu||b.dataset.td){const L=tabOrder();
+    if(b.dataset.tk){const k=b.dataset.tk,i=L.indexOf(k); if(i>=0){if(L.length<=1){toast('至少要留一個頁籤');return} L.splice(i,1)} else L.push(k)}
+    else {const k=b.dataset.tu||b.dataset.td,i=L.indexOf(k),j=b.dataset.tu?i-1:i+1; if(j<0||j>=L.length)return; [L[i],L[j]]=[L[j],L[i]]}
+    setTabs(L); document.querySelectorAll('.mask').forEach(x=>x.remove()); render(); openSide(); return}
   if(b.dataset.tab){U.tab=b.dataset.tab;U.lanes=false;scrollTo(0,0);stopPlay();render();return}
   if(b.dataset.day){U.day=b.dataset.day;U.mapT=null;render();return}
   if(b.dataset.role){U.role=b.dataset.role;render();return}
@@ -1131,19 +1632,21 @@ document.addEventListener('click',async e=>{
   if(b.dataset.ps){const m=b.closest('.mask');const L=m.dataset.ek==='mat'?S.materials:S.media;const o=L.find(x=>x.id===m.dataset.eid);const a=(o.sessions||'').split(',').filter(Boolean);const i=a.indexOf(b.dataset.ps);mut(()=>{i>=0?a.splice(i,1):a.push(b.dataset.ps);o.sessions=a.join(',')},true);b.style.cssText=i>=0?'':'background:var(--ink);color:var(--paper)';return}
   if(b.dataset.open&&!e.target.closest('.grip,.rs')){openSess(b.dataset.open);return}
   if(b.dataset.person){openPerson(b.dataset.person);return}
+  if(b.dataset.meet){openMeet(b.dataset.meet);return}
   const a=b.dataset.act, m=b.closest('.mask');
   if(a&&a.startsWith('rm')&&window.Remote){Remote.act(a,b,m);return}
   const sid=m?.dataset.sid, row=b.closest('[data-mid],[data-wid],[data-gid],[data-qid],[data-tid]');
   switch(a){
    case 'lanes': U.lanes=!U.lanes; render(); break;
    case 'close': closeSheet(); break;
+   case 'goHome': goHome(); break;
    case 'addSess': mut(()=>{const d=U.day;const id=uid('S');S.sessions.push({id,day:+d,title:'新時段',min:15,kind:'talk',aud:'全體',outline:'',mat:'',pin:null,orig:'',note:''});U.sel=id}); openSess(U.sel); break;
    case 'up': case 'down': { const s=sessOf(sid);const L=S.sessions;const i=L.indexOf(s);const j=a==='up'?i-1:i+1; if(L[j]&&L[j].day===s.day){mut(()=>{[L[i],L[j]]=[L[j],L[i]]},true);recalc();toast(a==='up'?'已上移':'已下移')} break }
    case 'insAfter': { const s=sessOf(sid);const id=uid('S');mut(()=>{S.sessions.splice(S.sessions.indexOf(s)+1,0,{id,day:s.day,title:'新時段',min:15,kind:'break',aud:'全體',outline:'',mat:'',pin:null,orig:'',note:''})},true);m.remove();openSess(id);break }
    case 'delSess': if(await ask('刪除這個時段和它的工作？')){mut(()=>{S.sessions=S.sessions.filter(x=>x.id!==sid);S.tasks=S.tasks.filter(x=>x.s!==sid)});closeSheet()} break;
    case 'addTask': { const r=m.querySelector('#newRole').value; mut(()=>S.tasks.push({id:uid('T'),s:sid,role:r,people:'',off:null,text:'',done:false}),true); m.remove(); openSess(sid); break }
    case 'delTask': { const tid=row.dataset.tid; mut(()=>{S.tasks=S.tasks.filter(x=>x.id!==tid)},true); row.remove(); break }
-   case 'addPerson': { const id=uid('P'); mut(()=>S.people.push({id,name:'新成員',team:'外護',duty:'',day1:'✓',day2:'✓',note:''})); openPerson(id); break }
+   case 'addPerson': { const id=uid('P'); mut(()=>S.people.push({id,name:'新成員',team:'外護',role:ROLES.includes('外護')?'外護':'',duty:'',avail:Object.fromEntries(dayKeys().map(k=>[k,true])),note:''})); if(S.people.some(p=>p.id===id))openPerson(id); break }
    case 'delPerson': if(await ask('刪除此人？')){const id=m.dataset.pid;mut(()=>{S.people=S.people.filter(x=>x.id!==id)});closeSheet()} break;
    case 'addGroup': mut(()=>S.groups.push({id:uid('G'),group:`第${S.groups.length+1}組`,leader:'',assistant:'',members:''})); break;
    case 'delGroup': if(await ask('刪除這一組？')) mut(()=>{S.groups=S.groups.filter(g=>g.id!==row.dataset.gid)}); break;
@@ -1154,10 +1657,50 @@ document.addEventListener('click',async e=>{
    case 'addMat': { const id=uid('M'); mut(()=>S.materials.push({id,name:'新物品',category:'場布',qty:'',owner:'',sessions:'',status:'待清點',note:''})); openEdit('mat',id); break }
    case 'addMed': { const id=uid('W'); mut(()=>S.media.push({id,code:'',name:'新項目',kind:'簡報',sessions:'',status:'待確認',note:''})); openEdit('med',id); break }
    case 'delItem': if(await ask('刪除這一項？')){const k=m.dataset.ek,id=m.dataset.eid;mut(()=>{if(k==='mat')S.materials=S.materials.filter(x=>x.id!==id);else S.media=S.media.filter(x=>x.id!==id)});closeSheet()} break;
+   case 'tPub': case 'tPubLine': { const L=changeLines(timeChanges()); if(!L.length) return; const n={id:uid('N'),text:'【時間調整】\n'+L.join('\n'),by:U.side==='籌辦'?'籌辦':U.myRole,at:Date.now(),off:false};
+     mut2(()=>{(S.notices=S.notices||[]).push(n); S.announced=baseline()}); if(!canPost()) return; if(a==='tPubLine') await copyText(lineText(n)); else toast('已發佈成佈告，每一頁最上方都看得到'); break }
+   case 'tSkip': mut2(()=>{S.announced=baseline()}); if(canPost()) toast('好，這次不通知'); break;
+   case 'tAdj': { const s=sessOf(sid), v=+b.dataset.v; mut2(()=>{s.min=Math.max(5,s.min+v)},true); if(!canPost()) return; m.remove(); recalc(); render(); openSess(sid); toast(`${s.title} 改成 ${s.min} 分，後面的時段跟著移動`); break }
+   case 'lgAdd': { const tx=m?null:$('#lgTx').value.trim(); if(!tx){toast('請先寫狀況');return} const o={id:uid('L'),at:Date.now(),by:U.side==='籌辦'?'籌辦':U.myRole,who:$('#lgWho').value.trim(),text:tx,priv:$('#lgPv').checked,done:false};
+     mut2(()=>{(S.logs=S.logs||[]).push(o)}); if(canPost()) toast(o.priv?'已記下（私人，只有籌辦、總內護、法師看得到）':'已記下'); break }
+   case 'lgDone': case 'lgDel': { const id=b.closest('[data-lid]').dataset.lid, o=(S.logs||[]).find(x=>x.id===id); if(!o) return;
+     if(a==='lgDel'&&!(await ask('刪除這筆紀錄？'))) return; mut2(()=>{if(a==='lgDone') o.done=!o.done; else S.logs=S.logs.filter(x=>x.id!==id)}); break }
+   case 'addUnit': { const nm=($('#newUnitName')?.value||'').trim(); if(!nm){toast('請先寫單位名稱');return} mut(()=>S.def.units.push({id:uid('U'),name:nm,note:''})); toast(`已加上「${nm}」`); break }
+   case 'delUnit': { const id=b.closest('[data-uid]').dataset.uid, u=S.def.units.find(x=>x.id===id); if(await ask(`刪除支援單位「${u.name}」？`)) mut(()=>{S.def.units=S.def.units.filter(x=>x.id!==id)}); break }
+   case 'mtNew': { const k=b.dataset.k, nC=openItems(); let mv=false;
+     if(nC) mv=await ask(`之前還有 ${nC} 個議題沒有決定，要移到這次的${k}嗎？`,'移過來','不用','pri');
+     const id=uid('MT'); mut(()=>{const items=[]; if(mv) S.meetings.forEach(x=>{x.items=x.items.filter(i=>{if(i.status!=='已決定'){items.push(i);return false}return true})}); S.meetings.push({id,kind:k,date:todayStr(),title:k,attend:'',notes:'',items})});
+     if(S.meetings.some(x=>x.id===id)) openMeet(id); break }
+   case 'mtDel': { const id=m.dataset.mtid; if(await ask('刪除這個會議和它的議題？（可以按復原找回）')){mut(()=>{S.meetings=S.meetings.filter(x=>x.id!==id)});closeSheet()} break }
+   case 'miAdd': case 'miTog': case 'miDel': case 'miApply': { const id=m.dataset.mtid, M=S.meetings.find(x=>x.id===id); if(!M) return; const iid=b.closest('[data-miid]')?.dataset.miid, it=M.items.find(x=>x.id===iid);
+     if(a==='miApply'){m.remove(); openApply(id,iid); break}
+     if(a==='miDel'&&!(await ask('刪除這個議題？'))) return;
+     mut(()=>{ if(a==='miAdd') M.items.push({id:uid('I'),topic:'',text:'',decision:'',status:'待討論',applied:''}); else if(a==='miTog') it.status=it.status==='已決定'?'待討論':'已決定'; else M.items=M.items.filter(x=>x.id!==iid) },true);
+     if(!canEdit()) return; m.remove(); render(); openMeet(id); if(a==='miAdd') setTimeout(()=>{const L=document.querySelectorAll('.mask [data-if="topic"]'); L.length&&L[L.length-1].focus()},50); break }
+   case 'apBack': { const id=m.dataset.mtid; m.remove(); openMeet(id); break }
+   case 'apOk': { const id=m.dataset.mtid, M=S.meetings.find(x=>x.id===id), it=M&&M.items.find(x=>x.id===m.dataset.iid); if(!it) return;
+     const sid2=m.querySelector('#apS').value, w=m.querySelector('#apW').value, s=sessOf(sid2); if(!s){toast('請選時段');return}
+     const tx=m.querySelector('#apT').value.trim(), mn=+m.querySelector('#apM').value, r=m.querySelector('#apR').value; let desc='';
+     if(w==='min'){ if(!(mn>=5)){toast('請寫分鐘數（至少 5）');return} desc=`${s.title}改成 ${mn} 分` }
+     else { if(!tx){toast('請寫內容');return} desc=w==='task'?`${s.title}・${r}加一條工作`:`${s.title}的內容大綱加一段` }
+     const where=`${dayName(s.day)} ${toS(TM[s.id].st)} `;
+     mut(()=>{ if(w==='min') s.min=mn; else if(w==='task') S.tasks.push({id:uid('T'),s:s.id,role:r,people:'',off:null,text:tx,done:false}); else s.outline=(s.outline?s.outline+'\n':'')+tx;
+       it.applied=(it.applied?it.applied+'；':'')+where+desc },true);
+     if(!canEdit()) return; m.remove(); render(); openMeet(id); toast('已套用到流程：'+desc+'（改錯可以按左上復原）'); break }
    case 'togIss': { const o=S.issues.find(x=>x.id===row.dataset.qid); mut(()=>{o.status=o.status==='已決定'?'待確認':'已決定'}); break }
    case 'addIss': mut(()=>S.issues.unshift({id:uid('Q'),level:'一般',topic:'新事項',text:'',where:'',status:'待確認',decision:''})); break;
    case 'play': U.play?stopPlay():startPlay(); break;
-   case 'event': m.remove(); openEvent(); break;
+   case 'event': m&&m.remove(); if(SUP()){toast('活動定義在「活動籌辦」入口');break} if(!myTabs().includes('def')){const L=tabOrder();L.unshift('def');setTabs(L)} U.tab='def'; render(); scrollTo(0,0); break;
+   case 'side': if(m)m.remove(); openSide(); break;
+   case 'tabDflt': try{localStorage.removeItem(NS+':tabs:'+U.side)}catch(er){} m.remove(); render(); openSide(); break;
+   case 'goDay': { U.day=b.dataset.k; if(!myTabs().includes('flow')){const L=tabOrder();L.splice(1,0,'flow');setTabs(L)} U.tab='flow'; U.lanes=false; render(); scrollTo(0,0); break }
+   case 'addDay': { let k; mut(()=>{k=addDay(!!b.dataset.copy)}); if(k){toast(`已加上${dayName(k)}`)} break }
+   case 'delDay': { const k=b.dataset.k, n=daySessions(k).length; if(await ask(`刪除${dayName(k)}和它的 ${n} 個時段、工作？後面的天數會往前補。（可以按復原找回）`)){mut(()=>delDay(k));toast('已刪除，可以按左上復原')} break }
+   case 'addRole': { const nm=($('#newRoleName')?.value||'').trim(); if(!nm){toast('請先寫角色名稱');return} if(ROLES.includes(nm)){toast('已經有這個角色');return}
+     mut(()=>{const D=S.def;D.roles.push({name:nm,color:ROLE_PAL[D.roles.length%ROLE_PAL.length],login:false});D.perm.groups[nm]='none';D.perm.roster[nm]='none';D.perm.checkin[nm]=false}); toast(`已加上「${nm}」`); break }
+   case 'delRole': { const nm=b.closest('[data-rn]').dataset.rn, n=S.tasks.filter(t=>t.role===nm).length;
+     if(await ask(n?`刪除角色「${nm}」？它的 ${n} 條工作也會一起刪掉。（可以按復原找回）`:`刪除角色「${nm}」？`)){mut(()=>{const D=S.def;D.roles=D.roles.filter(r=>r.name!==nm);S.tasks=S.tasks.filter(t=>t.role!==nm);S.people.forEach(p=>{if(p.role===nm)p.role=''});for(const k of ['groups','roster','checkin'])delete D.perm[k][nm];if(U.role===nm)U.role='全部'})} break }
+   case 'avail': { const id=m.dataset.pid,p=S.people.find(x=>x.id===id),k=b.dataset.k; mut(()=>{p.avail=p.avail||{};p.avail[k]=p.avail[k]===false},true); m.remove(); openPerson(id); break }
    case 'events': m.remove(); openEvents(); break;
    case 'newEv': case 'impx': case 'impj': case 'reset': if(RO){toast(RO_MSG);return} break;
    case 'fs': lsSet(NS+':fs',b.dataset.v); applyFs(); m.remove(); openView(); break;
@@ -1165,9 +1708,9 @@ document.addEventListener('click',async e=>{
    case 'share': { m&&m.remove&&m.remove(); shareFlow(); break }
    case 'takeNew': { ask('換成新版流程？你這支手機上的修改會被取代（建議先按「把目前流程傳給 Claude」留一份）。','換成新版').then(ok=>{if(!ok)return; snap(); S=seedOf(EL.cur); lsSet(EKEY(EL.cur),JSON.stringify(S)); U.newer=false; render(); toast('已換成新版流程')}); break }
    case 'notices': openNotices(); break;
-   case 'nAdd': case 'nAddLine': { const tx=m.querySelector('#nTx').value.trim(); if(!tx){toast('請先寫佈告內容');return} const by=m.querySelector('#nBy').value.trim(); const n={id:uid('N'),text:tx,by,at:Date.now(),off:false}; mut(()=>{(S.notices=S.notices||[]).push(n)},true); m.remove(); render(); if(a==='nAddLine') await copyText(lineText(n)); else toast('已發佈，每一頁最上方都看得到'); openNotices(); break }
+   case 'nAdd': case 'nAddLine': { const tx=m.querySelector('#nTx').value.trim(); if(!tx){toast('請先寫佈告內容');return} const by=m.querySelector('#nBy').value.trim(); const n={id:uid('N'),text:tx,by,at:Date.now(),off:false}; mut2(()=>{(S.notices=S.notices||[]).push(n)},true); if(!canPost())return; m.remove(); render(); if(a==='nAddLine') await copyText(lineText(n)); else toast('已發佈，每一頁最上方都看得到'); openNotices(); break }
    case 'nLine': case 'nShare': case 'nOff': { const n=(S.notices||[]).find(x=>x.id===b.closest('[data-nid]').dataset.nid); if(!n)return;
-     if(a==='nLine') await copyText(lineText(n)); else if(a==='nShare') navigator.share({text:lineText(n)}).catch(()=>{}); else { mut(()=>{n.off=!n.off},true); m.remove(); render(); openNotices() } break }
+     if(a==='nLine') await copyText(lineText(n)); else if(a==='nShare') navigator.share({text:lineText(n)}).catch(()=>{}); else { mut2(()=>{n.off=!n.off},true); m.remove(); render(); openNotices() } break }
    case 'rF': U.chkF=b.dataset.v; render(); break;
    case 'rShare': await copyText(missingText()); break;
    case 'rExp': exportRoster(); break;
@@ -1178,9 +1721,10 @@ document.addEventListener('click',async e=>{
        const gs=[...new Set(R.map(p=>p.group||'未分組'))];
        if((S.roster||[]).length && !(await ask(`用新名單取代目前的 ${S.roster.length} 位？（目前的報到勾選會清掉）`,'取代'))) return;
        mut(()=>{S.roster=R}); toast(`匯入 ${R.length} 位，${gs.length} 組`) }catch(err){ toast('匯入失敗：'+err.message) } finally{ f.remove() } }; f.click(); break }
-   case 'edit': RO=!RO; lsSet(NS+':edit',RO?'0':'1'); document.body.classList.toggle('ro',RO); render(); m.remove(); openView(); toast(RO?'已改成只看':'已打開修改'); break;
+   case 'edit': RO=!RO; lsSet(NS+':edit',RO?'0':'1'); applyRO(); render(); m.remove(); openView(); toast(RO?'已改成只看':'已打開修改'); break;
    case 'hide': HIDE[b.dataset.v]=!HIDE[b.dataset.v]; lsSet(NS+':hide',JSON.stringify(HIDE)); render(); m.remove(); openView(); break;
    case 'howto': m.remove(); openHowto(); break;
+   case 'manual': m&&m.remove(); openManual(); break;
    case 'newEv': newEventFrom(m); break;
    case 'print': m.remove(); openPrint(); break;
    case 'xlsx': exportXlsx(); break;
@@ -1195,7 +1739,10 @@ function stopPlay(){if(U.play){clearInterval(U.play);U.play=null}}
 document.addEventListener('input',e=>{
   const x=e.target, m=x.closest('.mask');
   if(x.id==='mapR'){U.mapT=+x.value;stopPlay();vMap();return}
-  if(RO){toast(RO_MSG);return}
+  if(x.closest('#pvPanel')) return;
+  const isEdit=['sf','tf','pf','gf','ef','vf','vd','df','uf','mf','if'].some(k=>x.dataset[k]!=null)||x.hasAttribute('data-mq')||x.hasAttribute('data-qd');
+  if(!isEdit) return;
+  if(!canEdit()){ if(!x.dataset.warned){x.dataset.warned=1;toast(lockMsg())} return }
   const set=(o,k,v)=>{if(!x.dataset.snapped){snap();x.dataset.snapped=1}o[k]=v;save()};
   if(x.dataset.sf){const s=sessOf(m.dataset.sid);let v=x.value;if(x.dataset.sf==='min'){v=Math.max(5,+v||5)}if(x.dataset.sf==='pin')v=v||null;set(s,x.dataset.sf,v);recalc();return}
   if(x.dataset.tf){const t=S.tasks.find(y=>y.id===x.closest('[data-tid]').dataset.tid);let v=x.type==='checkbox'?x.checked:x.value;if(x.dataset.tf==='off')v=x.value===''?null:+x.value;set(t,x.dataset.tf,v);return}
@@ -1204,22 +1751,40 @@ document.addEventListener('input',e=>{
   if(x.dataset.ef){const L=m.dataset.ek==='mat'?S.materials:S.media;set(L.find(y=>y.id===m.dataset.eid),x.dataset.ef,x.value);return}
   if(x.dataset.vf){set(S.event,x.dataset.vf,x.value);return}
   if(x.dataset.vd){set(S.event.days[x.dataset.vd],x.dataset.k,x.value);return}
+  if(x.dataset.df){set(S.def,x.dataset.df,x.value);return}
+  if(x.dataset.uf){set(S.def.units.find(y=>y.id===x.closest('[data-uid]').dataset.uid),x.dataset.uf,x.value);return}
+  if(x.dataset.mf){set(S.meetings.find(y=>y.id===m.dataset.mtid),x.dataset.mf,x.value);return}
+  if(x.dataset.if){const M=S.meetings.find(y=>y.id===m.dataset.mtid);set(M.items.find(y=>y.id===x.closest('[data-miid]').dataset.miid),x.dataset.if,x.value);return}
   if(x.hasAttribute('data-mq')){set(S.materials.find(y=>y.id===x.closest('[data-mid]').dataset.mid),'qty',x.value);return}
   if(x.hasAttribute('data-qd')){set(S.issues.find(y=>y.id===x.closest('[data-qid]').dataset.qid),'decision',x.value);return}
 });
+document.addEventListener('change',e=>{
+  const x=e.target;
+  if(x.id==='apW'){x.closest('.mask').querySelectorAll('[data-for]').forEach(el=>el.hidden=!el.dataset.for.split(' ').includes(x.value));return}
+  if(x.hasAttribute('data-rname')){const old=x.closest('[data-rn]').dataset.rn, nv=x.value.trim(); if(!nv||nv===old){x.value=old;return} if(ROLES.includes(nv)){toast('已經有這個角色');x.value=old;return} mut(()=>renameRole(old,nv)); toast(`已改成「${nv}」`); return}
+  if(x.hasAttribute('data-rlogin')){const nm=x.closest('[data-rn]').dataset.rn; mut(()=>{S.def.roles.find(r=>r.name===nm).login=x.checked}); return}
+  if(x.dataset.perm){const k=x.dataset.perm,r=x.dataset.r; mut(()=>{S.def.perm[k][r]=k==='checkin'?x.checked:x.value}); return}
+  if(x.hasAttribute('data-prole')){const m=x.closest('.mask'),id=m.dataset.pid,p=S.people.find(y=>y.id===id); mut(()=>{p.role=x.value},true); m.remove(); openPerson(id); return}
+});
 document.addEventListener('focusout',e=>{if(e.target.dataset)delete e.target.dataset.snapped});
 document.addEventListener('pointerdown',e=>{
-  if(RO) return;
+  if(RO||SUP()) return;
   const g=e.target.closest('[data-grip]'); if(g) return startDrag(e,g.dataset.grip,'move');
   const r=e.target.closest('[data-rs]'); if(r) return startDrag(e,r.dataset.rs,'rs');
 });
 addEventListener('resize',()=>{if(U.tab==='flow')render()});
 function applyFs(){FS=+(lsGet(NS+':fs')||1.4);PX=2*FS;document.documentElement.style.setProperty('--fs',FS);render()}
 FS=+(lsGet(NS+':fs')||1.4);PX=2*FS;document.documentElement.style.setProperty('--fs',FS);
-RO=lsGet(NS+':edit')==='1'?false:lsGet(NS+':edit')==='0'?true:RO_DEFAULT; document.body.classList.toggle('ro',RO);
-$('#bUndo').innerHTML=ic('undo'); $('#bMenu').innerHTML=ic('menu');
-$('#bUndo').onclick=undo; $('#bView').onclick=openView; $('#bMenu').onclick=openMenu;
-load(); render(); updUndo();
+RO=lsGet(NS+':edit')==='1'?false:lsGet(NS+':edit')==='0'?true:RO_DEFAULT;
+$('#bBook').innerHTML=ic('book'); $('#bBook').onclick=()=>openManual(); $('#bHome').innerHTML=ic('home'); $('#bHome').onclick=()=>goHome(); $('#bUndo').innerHTML=ic('undo'); $('#bMenu').innerHTML=ic('menu');
+$('#bUndo').onclick=undo; $('#bView').onclick=openView; $('#bMenu').onclick=openMenu; $('#bSide').onclick=openSide;
+load(); U.side=lsGet(NS+':side')||null; U.myRole=lsGet(NS+':myrole')||''; U.myGroup=lsGet(NS+':mygroup')||''; U.myUnit=lsGet(NS+':myunit')||'';
+recalc(); if(U.side==='支援'){if(!ROLES.includes(U.myRole)){U.side=null} else U.role=U.myRole}
+if(U.side==='單位'&&!(S.def.units||[]).some(u=>u.id===U.myUnit)) U.side=null;
+if(U.side&&!SIDES[U.side]) U.side=null;
+{const k=eventDay(); if(k) U.day=k}
+if(U.side) U.tab=(()=>{try{return myTabs()[0]}catch(e){return 'flow'}})();
+render(); updUndo();
 if('serviceWorker' in navigator && location.protocol==='https:' && window.top===window.self){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 if(window.Remote) Remote.init();
 </script>
