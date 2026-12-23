@@ -1,0 +1,218 @@
+rules_version = '2';
+// 花蓮分院禪修活動・悅眾工具：登入與權限（第二版：人員名單、會議另存；報到名單照「名單誰能看」）
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function google() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true;
+    }
+    function email() { return request.auth.token.email.lower(); }
+    function isDesigner() { return google() && email() == 'tally325@gmail.com'; }
+    function isLeader() { return google() && exists(/databases/$(database)/documents/admins/$(email())); }
+    function isAdmin() { return isDesigner() || isLeader(); }
+    function accPath(ev) { return /databases/$(database)/documents/events/$(ev)/meta/access; }
+    function isOrganizer(ev) { return google() && exists(accPath(ev)) && email() in get(accPath(ev)).data.organizers; }
+    function canManage(ev) { return isAdmin() || isOrganizer(ev); }
+
+    // 角色密碼：手機算 key = sha256(活動|角色|密碼)；資料庫只存 sha256(key) 當文件名。
+    // 存下來的東西（meta/access、備份檔）就算外流，也不能直接拿來登入。
+    function kid(key) { return hashing.sha256(key).toHexString().lower(); }
+    function keyPath(ev, key) { return /databases/$(database)/documents/events/$(ev)/rolekeys/$(kid(key)); }
+    function keyOk(ev, key, role) {
+      return key is string && key.size() == 64 && exists(keyPath(ev, key))
+        && get(keyPath(ev, key)).data.role == role
+        && request.time < get(keyPath(ev, key)).data.until;
+    }
+    function sessPath(ev) { return /databases/$(database)/documents/events/$(ev)/sessions/$(request.auth.uid); }
+    function sess(ev) { return get(sessPath(ev)).data; }
+    function isRole(ev) { return signedIn() && exists(sessPath(ev)) && keyOk(ev, sess(ev).key, sess(ev).role); }
+    function isPrivRole(ev) { return isRole(ev) && sess(ev).role in ['法師', '總內護']; }
+    function canPost(ev) { return canManage(ev) || isRole(ev); }
+    // 「名單誰能看」：籌辦存在 meta/perm，規則照它決定哪個角色能讀報到名單、能勾報到
+    function permPath(ev) { return /databases/$(database)/documents/events/$(ev)/meta/perm; }
+    function rolePerm(ev, k) { return exists(permPath(ev)) ? get(permPath(ev)).data[k].get(sess(ev).role, null) : null; }
+    function canCheck(ev) { return canManage(ev) || (isRole(ev) && rolePerm(ev, 'checkin') == true); }
+    function canAdj(ev) { return canManage(ev) || (isRole(ev) && rolePerm(ev, 'adjust') == true); }
+    function canRoster(ev) { return canCheck(ev) || (isRole(ev) && rolePerm(ev, 'roster') in ['own', 'all']); }
+    function myBy(ev) { return sess(ev).role + '・' + sess(ev).name; }
+    function nd() { return request.resource.data; }
+    function str(v, n) { return v is string && v.size() <= n; }
+    // 署名：組長／籌辦寫職稱（短字串）；當天角色只能署自己「角色・姓名」，或保留原作者的署名（例如替別人的紀錄打勾）
+    // 職稱只能署自己的：工具設計維護、禪坐組組長不能被別人冒用
+    function titleOk() {
+      return !(nd().by in ['工具設計維護', '禪坐組組長'])
+        || (nd().by == '工具設計維護' && isDesigner()) || (nd().by == '禪坐組組長' && isLeader());
+    }
+    // 籌辦署名不能是「角色・某人」（冒用當天角色個人），除非是保留原來那一筆的署名
+    // 組長、籌辦公開署名只能是職稱或這場的角色名（不能寫個人名字），或保留原來那一筆的署名
+    function mgrBy(ev) {
+      // 居士不能用「法師」的名義發話
+      return (nd().by != '法師' && (nd().by in ['這場的籌辦', '禪坐組組長', '工具設計維護', '籌辦']
+        || (exists(permPath(ev)) && nd().by in get(permPath(ev)).data.roster)))
+        || (resource != null && nd().by == resource.data.by);
+    }
+    // 當天角色在公開的佈告、紀錄可以只署角色（名字不公開時）
+    function byOk(ev) {
+      return nd().by is string && (canManage(ev) ? (nd().by.size() <= 40 && titleOk() && mgrBy(ev))
+        : (nd().by == myBy(ev) || nd().by == sess(ev).role || (resource != null && nd().by == resource.data.by)));
+    }
+    // 「自己的」看 uid（匿名登入的手機），不看自己填的姓名；姓名可以被同角色的人冒用
+    function byOkStrict(ev) {
+      return nd().by is string && (canManage(ev) ? (nd().by.size() <= 40 && titleOk() && mgrBy(ev))
+        : (nd().by == myBy(ev) || nd().by == sess(ev).role));
+    }
+    // 名字不公開時(perm.pub 不是 true)，公開的佈告／紀錄，當天角色只能署角色
+    function pubNames(ev) { return exists(permPath(ev)) && get(permPath(ev)).data.get('pub', false) == true; }
+    function byPub(ev) { return canManage(ev) || nd().by == sess(ev).role || (pubNames(ev) && nd().by == myBy(ev))
+      || (resource != null && nd().by == resource.data.by); }
+    function idOk(id) { return id.matches('[A-Za-z0-9_-]{1,40}'); }
+    function atOk() { return nd().at is number && nd().at >= 0 && nd().at <= request.time.toMillis() + 600000; }
+    function atNum() { return !('at' in nd()) || (nd().at is number && nd().at >= 0 && nd().at <= request.time.toMillis() + 600000); }
+    function uidKept(ev) { return canManage(ev) || !nd().diff(resource.data).affectedKeys().hasAny(['uid']); }
+    function mine(ev) { return isRole(ev) && resource.data.get('uid', '') == request.auth.uid; }
+    function uidOk(ev) { return canManage(ev) ? (!('uid' in nd()) || nd().uid is string) : nd().get('uid', '') == request.auth.uid; }
+    // 當天角色改「別人的」佈告／紀錄：只能動一個開關欄位（收起、已處理），不能改內文
+    function flipOnly(ev, f) { return canManage(ev) || mine(ev) || nd().diff(resource.data).affectedKeys().hasOnly([f]); }
+    function logOk(ev) {
+      return nd().keys().hasOnly(['at', 'by', 'who', 'text', 'done', 'uid'])
+        && atOk() && str(nd().who, 40) && str(nd().text, 2000) && nd().done is bool && byOk(ev);
+    }
+
+    // 首頁「目前這一場」：只放活動代號與名稱，組長、該場籌辦可以設定
+    match /site/{d} {
+      allow read: if true;
+      allow write: if d == 'current' && nd().keys().hasOnly(['ev', 'name', 'at'])
+        && nd().ev is string && nd().ev.matches('[A-Za-z0-9_-]{1,60}') && str(nd().name, 80)
+        && nd().at is number && canManage(nd().ev);
+    }
+    match /admins/{em} {
+      allow read: if isDesigner() || (google() && email() == em);
+      allow write: if isDesigner();
+    }
+
+    match /events/{ev} {
+      // 單場可讀（不登入也能看流程）；但不能列出所有活動
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if isAdmin() && evOk();
+      // 版本號只能 +1：兩支手機同時改、或離線排隊的舊版本，後到的會被擋下，不會默默蓋掉
+      allow update: if canManage(ev) && evOk() && nd().get('rev', 0) == resource.data.get('rev', 0) + 1;
+      allow delete: if isAdmin();
+      function evOk() {
+        return nd().keys().hasOnly(['flow', 'name', 'at', 'by', 'rev'])
+          && str(nd().flow, 300000) && str(nd().name, 100) && str(nd().by, 40) && titleOk() && mgrBy(ev) && atNum()
+          && (!('rev' in nd()) || nd().rev is int);
+      }
+
+      match /meta/{doc} {
+        allow read: if canManage(ev);
+        allow write: if isAdmin() && doc == 'access';
+        allow write: if canManage(ev) && doc == 'perm'
+          && nd().keys().hasOnly(['roster', 'checkin', 'groups', 'adjust', 'at', 'pub'])
+          && nd().roster is map && nd().checkin is map && nd().groups is map
+          && nd().roster.size() <= 40 && nd().checkin.size() <= 40 && nd().groups.size() <= 40
+          && (!('adjust' in nd()) || (nd().adjust is map && nd().adjust.size() <= 40 && nd().adjust.values().hasOnly([true, false])))
+          && nd().roster.values().hasOnly(['none', 'count', 'own', 'all']) && nd().groups.values().hasOnly(['none', 'count', 'own', 'all'])
+          && nd().checkin.values().hasOnly([true, false])
+          && (!('pub' in nd()) || nd().pub is bool) && atNum();
+        // 籌辦只能改角色密碼那一欄
+        allow update: if isOrganizer(ev) && doc == 'access'
+          && nd().diff(resource.data).affectedKeys().hasOnly(['roles']) && nd().roles is map && nd().roles.size() <= 40;
+      }
+      match /rolekeys/{k} {
+        allow read: if false;
+        allow create, update: if canManage(ev) && k.matches('[0-9a-f]{64}')
+          && nd().keys().hasOnly(['role', 'until']) && str(nd().role, 20)
+          && nd().until is timestamp && nd().until <= request.time + duration.value(14, 'd');
+        allow delete: if canManage(ev);
+      }
+      match /sessions/{uid} {
+        allow read: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && nd().keys().hasOnly(['role', 'name', 'key', 'at', 'grp'])
+          // 「只看自己這組」的組代號：一次登入只能定一組
+          && (!('grp' in nd()) || (nd().grp is string && nd().grp.matches('[a-z0-9]{1,8}')
+              && (resource == null || !('grp' in resource.data) || resource.data.grp == nd().grp)))
+          && str(nd().role, 20) && nd().name is string && nd().name.size() > 0 && nd().name.size() <= 40
+          && nd().name.matches('[\\p{Han}\\p{Latin}0-9 ○]{1,20}') && nd().at is number
+          && keyOk(ev, nd().key, nd().role);
+        allow delete: if (signedIn() && request.auth.uid == uid) || canManage(ev);
+      }
+      match /notices/{id} {
+        allow read: if true;
+        allow create, update: if canPost(ev) && idOk(id)
+          && nd().keys().hasOnly(['text', 'by', 'at', 'off', 'to', 'uid'])
+          && str(nd().text, 1000) && atOk() && nd().off is bool && byOk(ev) && byPub(ev)
+          && (!('to' in nd()) || str(nd().to, 40))
+          && (resource == null ? uidOk(ev) : (flipOnly(ev, 'off') && uidKept(ev)));
+        allow delete: if canManage(ev);
+      }
+      match /live/{doc} {
+        allow read: if true;
+        allow create, update: if (canAdj(ev) && doc == 'adjust' && nd().keys().hasOnly(['adj', 'ops', 'at', 'by']) && atNum() && str(nd().adj, 20000)
+              && (!('ops' in nd()) || (str(nd().ops, 400) && nd().ops.matches('[a-z0-9,]*')))
+              && byOkStrict(ev)
+              && nd().adj.matches('[{][}]|[{]"[A-Za-z0-9_-]{1,40}":(-?([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-3][0-9])|240|-240)(,"[A-Za-z0-9_-]{1,40}":(-?([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-3][0-9])|240|-240))*[}]'))
+          || (canCheck(ev) && doc == 'stats' && nd().keys().hasOnly(['stats', 'at']) && atNum()
+              && nd().stats is string && nd().stats.matches('[{]"reg":[0-9]{1,5},"in":[0-9]{1,5}(,"off":[0-9]{1,5})?(,"day":[0-9]{1,2})?[}]'))
+          // 每天在場的法師、義工人數（只有數字）
+          || (canManage(ev) && doc == 'staff' && nd().keys().hasOnly(['staff', 'at']) && atNum() && str(nd().staff, 400)
+              && nd().staff.matches('[{]("[0-9]{1,2}":[\\[][0-9]{1,4},[0-9]{1,4}[\\]](,"[0-9]{1,2}":[\\[][0-9]{1,4},[0-9]{1,4}[\\]])*)?[}]'));
+      }
+      match /logs/{id} {
+        allow read: if true;
+        allow create: if canPost(ev) && idOk(id) && logOk(ev) && byPub(ev) && uidOk(ev) && nd().who == '';
+        allow update: if canPost(ev) && logOk(ev) && byPub(ev) && nd().who == '' && flipOnly(ev, 'done') && uidKept(ev);
+        allow delete: if canManage(ev) || mine(ev);
+      }
+      // 健康或私人：籌辦、法師、總內護看得到；寫的人自己可以看、改、刪自己那一筆
+      match /plogs/{id} {
+        allow read, delete: if canManage(ev) || isPrivRole(ev) || mine(ev);
+        allow create: if canPost(ev) && idOk(id) && logOk(ev) && uidOk(ev);
+        allow update: if (canManage(ev) || isPrivRole(ev) || mine(ev)) && logOk(ev) && flipOnly(ev, 'done') && uidKept(ev);
+      }
+      // 人員、分組、會議、待確認：只有登入的人（籌辦、當天角色）看得到
+      // 會議、待確認(plan/org)：只有籌辦、法師、總內護看得到；分組組員(plan/grp)：分組名單能看組員的角色
+      match /plan/{doc} {
+        allow read: if doc == 'main' ? canPost(ev)
+          : doc == 'grp' ? (canManage(ev) || (isRole(ev) && rolePerm(ev, 'groups') == 'all'))
+          : doc.matches('grp_[a-z0-9]{1,8}') ? (canManage(ev) || (isRole(ev) && (rolePerm(ev, 'groups') == 'all'
+              || (rolePerm(ev, 'groups') == 'own' && sess(ev).get('grp', '') == doc[4:]))))
+          : (canManage(ev) || isPrivRole(ev));
+        allow delete: if canManage(ev) && doc.matches('grp_[a-z0-9]{1,8}');
+        allow write: if canManage(ev) && (doc in ['main', 'org', 'grp'] || doc.matches('grp_[a-z0-9]{1,8}'))
+          && nd().keys().hasOnly(['plan', 'at', 'by']) && str(nd().plan, 300000) && str(nd().by, 40) && titleOk() && mgrBy(ev) && atNum();
+      }
+      match /roster/{doc} {
+        // 全部名單：可報到或「看全部」；分組名單 g_代號：「只看自己這組」只讀得到登入時選的那一組
+        allow read: if doc == 'list' ? (canCheck(ev) || (isRole(ev) && rolePerm(ev, 'roster') == 'all'))
+          : (canCheck(ev) || (isRole(ev) && (rolePerm(ev, 'roster') == 'all'
+              || (rolePerm(ev, 'roster') == 'own' && sess(ev).get('grp', '') == doc[2:]))));
+        allow write: if canManage(ev) && (doc == 'list' || doc.matches('g_[a-z0-9]{1,8}'))
+          && nd().keys().hasOnly(['list', 'at', 'by']) && str(nd().list, 300000) && atNum()
+          && (!('by' in nd()) || (str(nd().by, 40) && titleOk() && mgrBy(ev)));
+        allow delete: if canManage(ev);
+      }
+      match /checkin/{pid} {
+        allow read: if canRoster(ev);
+        allow create, update: if canCheck(ev) && pid.matches('[A-Za-z0-9]{1,24}(_d[0-9]{1,2})?') && nd().keys().hasOnly(['in', 'by', 'at'])
+          && (!('at' in nd()) || (nd().at is number && nd().at >= 0 && nd().at <= request.time.toMillis() + 600000))
+          && (nd()['in'] == null || (nd()['in'] is number && nd()['in'] >= 0 && nd()['in'] <= request.time.toMillis() + 86400000))
+          && byOkStrict(ev);
+        allow delete: if canManage(ev);
+      }
+      // 現場加人、幫人換組：可報到的角色寫；看全部名單的人讀全部，「只看自己這組」只讀 g 等於自己組的
+      match /rmod/{pid} {
+        allow read: if canCheck(ev) || (isRole(ev) && (rolePerm(ev, 'roster') == 'all'
+          || (rolePerm(ev, 'roster') == 'own' && resource.data.g == sess(ev).get('grp', ''))));
+        allow create, update: if canCheck(ev) && pid.matches('[A-Za-z0-9]{1,24}')
+          && nd().keys().hasOnly(['name', 'group', 'note', 'add', 'g', 'at', 'by'])
+          && str(nd().name, 30) && nd().name.size() > 0 && str(nd().group, 30) && str(nd().note, 100)
+          && nd().add is bool && nd().g is string && nd().g.matches('[a-z0-9]{1,8}')
+          && nd().at is number && atNum() && byOkStrict(ev);
+        allow delete: if canManage(ev);
+      }
+    }
+  }
+}
